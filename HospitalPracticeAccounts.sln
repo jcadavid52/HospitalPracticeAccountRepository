@@ -9,6 +9,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Infrastructure", "HospitalPracticeAccounts.Infrastructure\HospitalPracticeAccounts.Infrastructure.csproj", "{E1BFD03C-7B8E-4D9A-8455-7289DD1B4B3E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Domain", "HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj", "{77716A2C-324E-4B68-9123-1D8C7528C52D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Api.Tests", "HospitalPracticeAccounts.Api.Tests\HospitalPracticeAccounts.Api.Tests.csproj", "{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.DomainTests", "HospitalPracticeAccounts.DomainTests\HospitalPracticeAccounts.DomainTests.csproj", "{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +33,18 @@ Global
 		{E1BFD03C-7B8E-4D9A-8455-7289DD1B4B3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E1BFD03C-7B8E-4D9A-8455-7289DD1B4B3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E1BFD03C-7B8E-4D9A-8455-7289DD1B4B3E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
