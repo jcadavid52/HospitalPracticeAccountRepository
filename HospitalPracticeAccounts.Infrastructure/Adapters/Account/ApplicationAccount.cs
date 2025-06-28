@@ -4,9 +4,10 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
 {
     public class ApplicationAccount:IdentityUser
     {
-        public string FullName { get; init; } = default!;
-        public string Address { get; init; } = default!;
-        public int Age { get; init; }
+        public string FullName { get; private set; } = default!;
+        public string Address { get; private set; } = default!;
+        public int Age { get; private set; }
+
         public static ApplicationAccount FromDomain(HospitalPracticeAccounts.Domain.Entities.Account account)
         {
 
