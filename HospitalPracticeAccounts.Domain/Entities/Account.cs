@@ -17,7 +17,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string FullName
         {
             get => _fullName;
-            set
+            init
             {
                 var trimmedValue = value.Trim();
 
@@ -34,7 +34,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string Email
         {
             get => _email;
-            set
+            init
             {
                 var trimmedValue = value.Trim();
 
@@ -54,7 +54,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string PhoneNumber
         {
             get => _phoneNumber;
-            set
+            init
             {
                 var trimmedValue = value.Trim();
 
@@ -74,7 +74,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string Address
         {
             get => _address;
-            set
+            init
             {
                 var trimmedValue = value.Trim();
 
@@ -91,7 +91,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required int Age
         {
             get => _age;
-            set
+            init
             {
                 if (value > (int)AccountPropertiesConfig.AgeMaximum || value < (int)AccountPropertiesConfig.AgeMinimum)
                     throw new PropertieLengthException($"La propiedad '{nameof(Age)}' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}");
@@ -105,7 +105,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string Password
         {
             get => _password;
-            set
+            init
             {
                 if (string.IsNullOrEmpty(value))
                     throw new PropertieRequiredException($"La propiedad '{nameof(Password)}' es requerida");
@@ -123,7 +123,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public required string ConfirmPassword
         {
             get => _confirmPassword;
-            set
+            init
             {
                 if (string.IsNullOrEmpty(value))
                     throw new PropertieRequiredException($"La propiedad '{nameof(ConfirmPassword)}' es requerida");

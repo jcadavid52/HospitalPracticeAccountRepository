@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj" />
+    <ProjectReference Include="..\HospitalPracticeAccounts.Infrastructure\HospitalPracticeAccounts.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
