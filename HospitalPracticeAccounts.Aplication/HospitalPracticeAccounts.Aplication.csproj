@@ -7,11 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Account\" />
+    <Folder Include="Account\Query\" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MediatR" Version="12.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj" />
   </ItemGroup>
 
 </Project>

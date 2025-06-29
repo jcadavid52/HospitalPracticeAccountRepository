@@ -17,7 +17,8 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
                 Email = account.Email,
                 PhoneNumber = account.PhoneNumber,
                 Address = account.Address,
-                Age = account.Age
+                Age = account.Age,
+                UserName = account.Email
             };
         }
     }

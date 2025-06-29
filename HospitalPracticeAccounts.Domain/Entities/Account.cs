@@ -110,11 +110,11 @@ namespace HospitalPracticeAccounts.Domain.Entities
                 if (string.IsNullOrEmpty(value))
                     throw new PropertieRequiredException($"La propiedad '{nameof(Password)}' es requerida");
 
-                if (!IsValidPassword(value))
-                    throw new RegularExpressionsException("contraseña inválida");
-
                 if (value.Length > (int)AccountPropertiesConfig.PasswordMaxLength || value.Length < (int)AccountPropertiesConfig.PasswordMinLength)
                     throw new PropertieLengthException($"La propiedad '{nameof(Password)}' debe tener entre {(int)AccountPropertiesConfig.PasswordMinLength} y {(int)AccountPropertiesConfig.PasswordMaxLength} caracteres");
+
+                if (!IsValidPassword(value))
+                    throw new RegularExpressionsException("contraseña inválida");
 
                 _password = value;
             }

@@ -7,8 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-    <Folder Include="Middleware\" />
     <Folder Include="CommandValidators\" />
   </ItemGroup>
 
@@ -20,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\HospitalPracticeAccounts.Aplication\HospitalPracticeAccounts.Aplication.csproj" />
     <ProjectReference Include="..\HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj" />
     <ProjectReference Include="..\HospitalPracticeAccounts.Infrastructure\HospitalPracticeAccounts.Infrastructure.csproj" />
   </ItemGroup>
