@@ -7,8 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-    <Folder Include="Middleware\" />
     <Folder Include="CommandValidators\" />
   </ItemGroup>
 
@@ -17,6 +15,12 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
     <PackageReference Include="SharpGrip.FluentValidation.AutoValidation.Mvc" Version="1.5.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HospitalPracticeAccounts.Aplication\HospitalPracticeAccounts.Aplication.csproj" />
+    <ProjectReference Include="..\HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj" />
+    <ProjectReference Include="..\HospitalPracticeAccounts.Infrastructure\HospitalPracticeAccounts.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
