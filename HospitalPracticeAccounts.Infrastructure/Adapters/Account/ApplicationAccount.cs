@@ -21,5 +21,20 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
                 UserName = account.Email
             };
         }
+        public static HospitalPracticeAccounts.Domain.Entities.Account FromAccountIdentity(ApplicationAccount account,string password)
+        {
+
+            return new HospitalPracticeAccounts.Domain.Entities.Account
+            {
+                Id = Guid.Parse(account.Id),
+                FullName = account.FullName,
+                Email = account.Email!,
+                PhoneNumber = account.PhoneNumber!,
+                Address = account.Address,
+                Age = account.Age,
+                Password = password,
+                ConfirmPassword = password
+            };
+        }
     }
 }

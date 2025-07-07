@@ -1,7 +1,6 @@
 ﻿using HospitalPracticeAccounts.Aplication.Account.Command;
 using HospitalPracticeAccounts.Domain.Dtos;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HospitalPracticeAccounts.Api.Controllers
@@ -16,6 +15,18 @@ namespace HospitalPracticeAccounts.Api.Controllers
             _mediator = mediator;
         }
 
+        //Autenticación
+        [HttpPost("Login")]
+        [ProducesResponseType(typeof(AccountDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> Login([FromBody] AccountLoginCommand command)
+        {
+            var responseLogin = await _mediator.Send(command);
+            return Ok(responseLogin);
+        }
+
+        //Registro y verificación
         [HttpPost("Register")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -28,5 +39,8 @@ namespace HospitalPracticeAccounts.Api.Controllers
 
             return Created(locationUrl, accountDto);
         }
+
+        //Recuperación de cuenta
+        //Perfil y gestión
     }
 }

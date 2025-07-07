@@ -6,14 +6,16 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
     public class IdentityUserRepository : IIdentityUserRepository
     {
         private readonly UserManager<ApplicationAccount> _userManager;
+
         public IdentityUserRepository(UserManager<ApplicationAccount> userManager)
         {
             _userManager = userManager;
         }
-        public async Task<IdentityResult> AddAsync(ApplicationAccount account, string password)
-        {
-            var identityResult = await _userManager.CreateAsync(account,password);
-            return identityResult;
-        }
+
+        public async Task<ApplicationAccount?> GetByEmailAsync(string email) => await _userManager.FindByEmailAsync(email);
+
+        public async Task<bool> LoginAsync(ApplicationAccount account, string password) => await _userManager.CheckPasswordAsync(account, password);
+
+        public async Task<IdentityResult> AddAsync(ApplicationAccount account, string password) => await _userManager.CreateAsync(account, password);
     }
 }

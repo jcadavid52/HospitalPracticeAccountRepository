@@ -13,6 +13,20 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
         {
             _identityUserRepository = identityUserRepository;
         }
+
+        public async Task<Domain.Entities.Account> LoginAsync(string username, string password)
+        {
+            var accountIdentity = await _identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthenticateException("Clave o usuario inválido");
+            var access = await _identityUserRepository.LoginAsync(accountIdentity, password);
+
+            if(!access)
+                throw new NoAuthenticateException("Clave o usuario inválido");
+
+            var account = ApplicationAccount.FromAccountIdentity(accountIdentity,password);
+
+            return account;
+        }
+
         public async Task<Domain.Entities.Account> AddAsync(Domain.Entities.Account account)
         {
             var applicationAccount = ApplicationAccount.FromDomain(account);

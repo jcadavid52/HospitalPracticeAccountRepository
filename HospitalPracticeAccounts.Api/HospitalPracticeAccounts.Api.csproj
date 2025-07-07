@@ -7,7 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CommandValidators\" />
+    <Compile Remove="CommandValidators\**" />
+    <Content Remove="CommandValidators\**" />
+    <EmbeddedResource Remove="CommandValidators\**" />
+    <None Remove="CommandValidators\**" />
   </ItemGroup>
 
   <ItemGroup>
