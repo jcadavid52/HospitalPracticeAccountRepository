@@ -1,7 +1,10 @@
-﻿namespace HospitalPracticeAccounts.Domain.Exceptions
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace HospitalPracticeAccounts.Domain.Exceptions
 {
     public class NoAuthenticateException : Exception
     {
+        [ExcludeFromCodeCoverage]
         public NoAuthenticateException()
         {
         }
@@ -10,6 +13,7 @@
         {
         }
 
+        [ExcludeFromCodeCoverage]
         public NoAuthenticateException(string message, Exception inner) : base(message, inner)
         {
         }
