@@ -9,7 +9,7 @@ pr:
       - develop
 
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'ubuntu-latest'
 
 variables:
   buildConfiguration: 'Release'
@@ -56,17 +56,32 @@ steps:
     summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
 
 - script: |
+    sudo apt-get update
+    sudo apt-get install -y libxml2-utils bc
+  displayName: 'Instalar xmllint y bc'
+  shell: bash
+
+- script: |
     echo "Validando cobertura mínima del 80%..."
     coberturaFile=$(find $(Agent.TempDirectory) -name 'coverage.cobertura.xml' | head -n 1)
+
+    if [ -z "$coberturaFile" ]; then
+      echo "❌ No se encontró el archivo de cobertura."
+      exit 1
+    fi
+
     echo "Archivo de cobertura encontrado: $coberturaFile"
     coverage=$(xmllint --xpath "string(//coverage/@line-rate)" "$coberturaFile")
     percent=$(echo "$coverage * 100" | bc)
     echo "Cobertura obtenida: $percent%"
+
     min=80
     result=$(echo "$percent >= $min" | bc)
     if [ "$result" -ne 1 ]; then
-      echo "Cobertura insuficiente: $percent%. Requiere al menos $min%"
+      echo "❌ Cobertura insuficiente: $percent%. Se requiere al menos $min%"
       exit 1
+    else
+      echo "✅ Cobertura suficiente: $percent%"
     fi
-  displayName: 'Check minimum coverage'
-  shell: pwsh
+  displayName: 'Check minimum coverage (80%)'
+  shell: bash
