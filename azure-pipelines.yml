@@ -55,7 +55,6 @@ steps:
     sudo apt-get update
     sudo apt-get install -y libxml2-utils bc
   displayName: 'Instalar xmllint y bc'
-  shell: true
 
 - script: |
     echo "Validando cobertura mínima del 80%..."
@@ -80,4 +79,3 @@ steps:
       echo "✅ Cobertura suficiente: $percent%"
     fi
   displayName: 'Verificar cobertura mínima del 80%'
-  shell: true
