@@ -17,7 +17,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         }
 
         [Fact]
-        public async Task RegistrarCuentaBaseDeDatos_DatosValidos_RetornaCuentaDtoRegistradaStatus201()
+        public async Task RegisterAccountInDatabase_WithValidData_ReturnsRegisteredAccountDtoWithStatus201()
         {
             //Arrange
             var command = _accountDataBuilder.RegisterCommandBuild();
@@ -36,7 +36,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(command.Address, accountDto.Address);
         }
         [Fact]
-        public async Task RegistrarCuentaBaseDeDatos_CuentaExistente_RetornaMensajeErrorStatus409()
+        public async Task RegisterAccountInDatabase_WithExistAccount_ReturnsMessageErrorWithStatus409()
         {
             //Arrange
             var emailTest = "correotest@testing.com";

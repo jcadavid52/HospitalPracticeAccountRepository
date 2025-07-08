@@ -1,7 +1,7 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
 using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Infrastructure.Adapters;
-using HospitalPracticeAccounts.Infrastructure.Adapters.Account;
+using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using HospitalPracticeAccounts.Infrastructure.Ports;
 using Microsoft.Extensions.DependencyInjection;
 

@@ -1,6 +1,6 @@
 using FluentValidation;
 using HospitalPracticeAccounts.Api.Middleware;
-using HospitalPracticeAccounts.Infrastructure.Adapters.Account;
+using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using HospitalPracticeAccounts.Infrastructure.DataSource;
 using HospitalPracticeAccounts.Infrastructure.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

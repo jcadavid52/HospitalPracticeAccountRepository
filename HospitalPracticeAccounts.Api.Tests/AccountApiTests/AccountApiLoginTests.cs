@@ -17,7 +17,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         }
 
         [Fact]
-        public async Task IniciarSesionBaseDeDatos_DatosValidos_RetornaResponseLoginStatus200()
+        public async Task LoginToDatabase_WithValidData_ReturnsLoginResponseWithStatus200()
         {
             //Arrange
             var userName = "correotest1@testing.com";
@@ -47,7 +47,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         }
 
         [Fact]
-        public async Task IniciarSesionBaseDeDatos_UsuarioInvalido_RetornaErrorStatus401()
+        public async Task LoginToDatabase_IvalidUser_ReturnErrorStatus401()
         {
             //Arrange
             var userName = "correotest2@testing.com";
@@ -74,7 +74,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(HttpStatusCode.Unauthorized,response.StatusCode);
         }
         [Fact]
-        public async Task IniciarSesionBaseDeDatos_ContraseñaInvalida_RetornaErrorStatus401()
+        public async Task LoginToDatabase_InvalidPassword_ReturnErrorStatus401()
         {
             //Arrange
             var userName = "correotest3@testing.com";

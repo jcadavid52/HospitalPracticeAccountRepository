@@ -19,7 +19,7 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         }
 
         [Fact]
-        public async Task IniciarSesion_DatosValidos_RetornaAccount()
+        public async Task Login_WithValidData_ReturnsAccount()
         {
             var account = _accountDataBuilder.Build();
             var userName = account.Email;

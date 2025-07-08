@@ -32,6 +32,5 @@ namespace HospitalPracticeAccounts.Api.Tests
                 db.Database.EnsureCreated();
             });
         }
-
     }
 }

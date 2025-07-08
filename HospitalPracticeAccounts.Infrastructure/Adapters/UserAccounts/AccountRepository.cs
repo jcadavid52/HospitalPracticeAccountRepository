@@ -1,23 +1,18 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
+using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Infrastructure.Ports;
 
-namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
+namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 {
     [Repository]
-    public class AccountRepository : IAccountRepository
+    public class AccountRepository(IIdentityUserRepository identityUserRepository) : IAccountRepository
     {
-        private readonly IIdentityUserRepository _identityUserRepository;
-        public AccountRepository(IIdentityUserRepository identityUserRepository)
+      public async Task<Account> LoginAsync(string username, string password)
         {
-            _identityUserRepository = identityUserRepository;
-        }
-
-        public async Task<Domain.Entities.Account> LoginAsync(string username, string password)
-        {
-            var accountIdentity = await _identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthenticateException("Clave o usuario inválido");
-            var access = await _identityUserRepository.LoginAsync(accountIdentity, password);
+            var accountIdentity = await identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthenticateException("Clave o usuario inválido");
+            var access = await identityUserRepository.LoginAsync(accountIdentity, password);
 
             if(!access)
                 throw new NoAuthenticateException("Clave o usuario inválido");
@@ -27,10 +22,10 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
             return account;
         }
 
-        public async Task<Domain.Entities.Account> AddAsync(Domain.Entities.Account account)
+        public async Task<Account> AddAsync(Account account)
         {
             var applicationAccount = ApplicationAccount.FromDomain(account);
-            var resultRegister = await _identityUserRepository.AddAsync(applicationAccount,account.Password);
+            var resultRegister = await identityUserRepository.AddAsync(applicationAccount,account.Password);
 
             if (!resultRegister.Succeeded)
             {

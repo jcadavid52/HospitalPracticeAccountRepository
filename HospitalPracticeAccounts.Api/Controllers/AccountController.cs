@@ -1,4 +1,4 @@
-﻿using HospitalPracticeAccounts.Aplication.Account.Command;
+﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
 using HospitalPracticeAccounts.Domain.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -7,14 +7,8 @@ namespace HospitalPracticeAccounts.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AccountController : ControllerBase
+    public class AccountController(IMediator mediator) : ControllerBase
     {
-        private readonly IMediator _mediator;
-        public AccountController(IMediator mediator)
-        {
-            _mediator = mediator;
-        }
-
         //Autenticación
         [HttpPost("Login")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status200OK)]
@@ -22,7 +16,7 @@ namespace HospitalPracticeAccounts.Api.Controllers
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> Login([FromBody] AccountLoginCommand command)
         {
-            var responseLogin = await _mediator.Send(command);
+            var responseLogin = await mediator.Send(command);
             return Ok(responseLogin);
         }
 
@@ -33,7 +27,7 @@ namespace HospitalPracticeAccounts.Api.Controllers
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Register([FromBody] AccountRegisterCommand command)
         {
-            var accountDto = await _mediator.Send(command);
+            var accountDto = await mediator.Send(command);
 
             var locationUrl = $"/api/users/{accountDto.Id}";
 

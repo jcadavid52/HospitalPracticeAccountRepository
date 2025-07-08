@@ -1,7 +1,7 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
 using MediatR;
 
-namespace HospitalPracticeAccounts.Aplication.Account.Command
+namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
 {
     public record AccountRegisterCommand(string FullName,string Email,string PhoneNumber,string Address,int Age,string Password,string ConfirmPassword):IRequest<AccountDto>;
 }

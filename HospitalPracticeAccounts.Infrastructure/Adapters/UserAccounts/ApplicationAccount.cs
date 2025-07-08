@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using HospitalPracticeAccounts.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 
-namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
+namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 {
     public class ApplicationAccount:IdentityUser
     {
@@ -8,7 +9,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
         public string Address { get; private set; } = default!;
         public int Age { get; private set; }
 
-        public static ApplicationAccount FromDomain(HospitalPracticeAccounts.Domain.Entities.Account account)
+        public static ApplicationAccount FromDomain(Account account)
         {
 
             return new ApplicationAccount
@@ -21,10 +22,10 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
                 UserName = account.Email
             };
         }
-        public static HospitalPracticeAccounts.Domain.Entities.Account FromAccountIdentity(ApplicationAccount account,string password)
+        public static Account FromAccountIdentity(ApplicationAccount account,string password)
         {
 
-            return new HospitalPracticeAccounts.Domain.Entities.Account
+            return new Account
             {
                 Id = Guid.Parse(account.Id),
                 FullName = account.FullName,

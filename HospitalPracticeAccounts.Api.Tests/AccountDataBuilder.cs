@@ -1,4 +1,4 @@
-﻿using HospitalPracticeAccounts.Aplication.Account.Command;
+﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {

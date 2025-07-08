@@ -1,7 +1,7 @@
 ﻿using HospitalPracticeAccounts.Infrastructure.Ports;
 using Microsoft.AspNetCore.Identity;
 
-namespace HospitalPracticeAccounts.Infrastructure.Adapters.Account
+namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 {
     public class IdentityUserRepository : IIdentityUserRepository
     {

@@ -1,4 +1,4 @@
-﻿using HospitalPracticeAccounts.Infrastructure.Adapters.Account;
+﻿using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
