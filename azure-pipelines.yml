@@ -45,7 +45,7 @@ steps:
     testResultsFiles: '**/TestResults/*.trx'
     failTaskOnFailedTests: true
 
-- task: PublishCodeCoverageResults@1
+- task: PublishCodeCoverageResults@2
   displayName: 'Publicar cobertura de código'
   inputs:
     codeCoverageTool: 'Cobertura'
@@ -79,3 +79,17 @@ steps:
       echo "✅ Cobertura suficiente: $percent%"
     fi
   displayName: 'Verificar cobertura mínima del 80%'
+
+- task: reportgenerator@5
+  displayName: 'Generar reporte HTML de cobertura'
+  inputs:
+    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    targetdir: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    reporttypes: 'HtmlInline_AzurePipelines'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publicar reporte de cobertura como artefacto'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    ArtifactName: 'CodeCoverageReport'
+    publishLocation: 'Container'
