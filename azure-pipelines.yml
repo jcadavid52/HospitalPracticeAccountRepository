@@ -56,6 +56,20 @@ steps:
     sudo apt-get install -y libxml2-utils bc
   displayName: 'Instalar xmllint y bc'
 
+- task: reportgenerator@5
+  displayName: 'Generar reporte HTML de cobertura'
+  inputs:
+    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    targetdir: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    reporttypes: 'HtmlInline_AzurePipelines'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publicar reporte de cobertura como artefacto'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    ArtifactName: 'CodeCoverageReport'
+    publishLocation: 'Container'
+
 - script: |
     echo "Validando cobertura mínima del 80%..."
     coberturaFile=$(find $(Agent.TempDirectory) -name 'coverage.cobertura.xml' | head -n 1)
@@ -79,17 +93,3 @@ steps:
       echo "✅ Cobertura suficiente: $percent%"
     fi
   displayName: 'Verificar cobertura mínima del 80%'
-
-- task: reportgenerator@5
-  displayName: 'Generar reporte HTML de cobertura'
-  inputs:
-    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
-    targetdir: '$(Build.ArtifactStagingDirectory)/CoverageReport'
-    reporttypes: 'HtmlInline_AzurePipelines'
-
-- task: PublishBuildArtifacts@1
-  displayName: 'Publicar reporte de cobertura como artefacto'
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
-    ArtifactName: 'CodeCoverageReport'
-    publishLocation: 'Container'
