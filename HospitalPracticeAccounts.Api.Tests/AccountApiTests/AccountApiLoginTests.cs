@@ -50,11 +50,12 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task LoginToDatabase_IvalidUser_ReturnErrorStatus401()
         {
             //Arrange
-            var userName = "correotest2@testing.com";
+            var userName = "correonoexistente@testing.com";
             var password = "Colombia2025*";
             var messageExpected = "Clave o usuario inválido";
 
             var commandRegister = _accountDataBuilder
+                                 .WithEmail("correotest2@testing.com")
                                  .WithPassword(password)
                                  .RegisterCommandBuild();
 
