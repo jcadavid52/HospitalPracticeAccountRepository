@@ -12,7 +12,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         }
 
         [Fact]
-        public void CrearCuenta_DatosValidos_RetornaObjetoValido()
+        public void CreateAccount_ValidData_ReturnsValidObject()
         {
             var fullName = "Nombre válido";
             var email = "email@test.com";
@@ -48,7 +48,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Address")]
         [InlineData("Password")]
         [InlineData("ConfirmPassword")]
-        public void CrearCuenta_PropiedadeVacia_RetornaMensajePropiedadRequerida(string invalidPropertie)
+        public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
             switch (invalidPropertie)
             {
@@ -87,7 +87,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("PhoneNumber", (int)AccountPropertiesConfig.PhoneNumberMinLength, (int)AccountPropertiesConfig.PhoneNumberMaxLength)]
         [InlineData("Address", (int)AccountPropertiesConfig.AddressMinLength, (int)AccountPropertiesConfig.AddressMaxLength)]
         [InlineData("Password", (int)AccountPropertiesConfig.PasswordMinLength, (int)AccountPropertiesConfig.PasswordMaxLength)]
-        public void CrearCuenta_PropiedadMaximoYMinimoCaracteres_RetornaMensajeCantidadCaracteresRequeridos(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
+        public void CreateAccount_WithMinAndMaxLengthProperty_ReturnsCharacterLengthValidationMessage(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
         {
             var accountMaxLengthBuild = new AccountDataBuilder();
             var accountMinLengthBuild = new AccountDataBuilder();
@@ -134,7 +134,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Password", "contraseña inválida")]
         [InlineData("Email", "correo inválido")]
         [InlineData("PhoneNumber", "teléfono inválido")]
-        public void CrearCuenta_PropiedadNoValida_RetornaMensajePropiedadNoValida(string invalidPropertie, string expectedMessage)
+        public void CreateAccount_WithInvalidProperty_ReturnsInvalidPropertyMessage(string invalidPropertie, string expectedMessage)
         {
             switch (invalidPropertie)
             {
@@ -160,7 +160,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [Theory]
         [InlineData(0)]
         [InlineData(120)]
-        public void CrearCuenta_EdadMinimaYMaxima_RetornaMensajeRangoEdadValida(int invalidAge)
+        public void CreateAccount_WithAgeOutsideValidRange_ReturnsValidAgeRangeMessage(int invalidAge)
         {
             var exception = Assert.Throws<PropertieLengthException>(() =>
             {
@@ -172,7 +172,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         }
 
         [Fact]
-        public void CrearCuenta_ContraseñasNoCoinciden_RetornaMensajeNoCoinciden()
+        public void CreateAccount_WithMismatchedPasswords_ReturnsPasswordsDoNotMatchMessage()
         {
             var exception = Assert.Throws<ConfirmPasswordException>(() =>
             {

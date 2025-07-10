@@ -3,18 +3,13 @@ using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Services;
 using MediatR;
 
-namespace HospitalPracticeAccounts.Aplication.Account.Command
+namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
 {
-    public class AccountRegisterCommandHandler : IRequestHandler<AccountRegisterCommand, AccountDto>
+    public class AccountRegisterCommandHandler(AccountRegisterService accountRegisterService) : IRequestHandler<AccountRegisterCommand, AccountDto>
     {
-        private readonly AccountRegisterService _accountRegisterService;
-        public AccountRegisterCommandHandler(AccountRegisterService accountRegisterService)
-        {
-            _accountRegisterService = accountRegisterService;
-        }
         public async Task<AccountDto> Handle(AccountRegisterCommand request, CancellationToken cancellationToken)
         {
-            var account = new HospitalPracticeAccounts.Domain.Entities.Account()
+            var account = new Account()
             {
                 FullName = request.FullName,
                 Email = request.Email,
@@ -25,8 +20,7 @@ namespace HospitalPracticeAccounts.Aplication.Account.Command
                 ConfirmPassword = request.ConfirmPassword,
             };
 
-            var accountResult = await _accountRegisterService.ExecuteAsync(account);
-
+            var accountResult = await accountRegisterService.ExecuteAsync(account);
             return new AccountDto(accountResult.Id,accountResult.FullName,accountResult.Email,accountResult.PhoneNumber,accountResult.Address,accountResult.Age);
         }
     }

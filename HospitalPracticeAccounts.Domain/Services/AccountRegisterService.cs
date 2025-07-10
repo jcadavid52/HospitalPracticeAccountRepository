@@ -5,16 +5,11 @@ using HospitalPracticeAccounts.Domain.Ports;
 namespace HospitalPracticeAccounts.Domain.Services
 {
     [DomainService]
-    public class AccountRegisterService
+    public class AccountRegisterService(IAccountRepository accountRepository)
     {
-        private readonly IAccountRepository _accountRepository;
-        public AccountRegisterService(IAccountRepository accountRepository)
-        {
-            _accountRepository = accountRepository;
-        }
         public async Task<Account> ExecuteAsync(Account account)
         {
-            var accountResult = await _accountRepository.AddAsync(account);
+            var accountResult = await accountRepository.AddAsync(account);
             return accountResult;
         }
     }

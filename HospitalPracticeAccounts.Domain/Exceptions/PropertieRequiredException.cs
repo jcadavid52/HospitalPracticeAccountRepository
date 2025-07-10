@@ -1,7 +1,10 @@
-﻿namespace HospitalPracticeAccounts.Domain.Exceptions
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace HospitalPracticeAccounts.Domain.Exceptions
 {
     public class PropertieRequiredException:Exception
     {
+        [ExcludeFromCodeCoverage]
         public PropertieRequiredException()
         {
 
@@ -10,6 +13,7 @@
         {
         }
 
+        [ExcludeFromCodeCoverage]
         public PropertieRequiredException(string message, Exception inner) : base(message, inner)
         {
         }

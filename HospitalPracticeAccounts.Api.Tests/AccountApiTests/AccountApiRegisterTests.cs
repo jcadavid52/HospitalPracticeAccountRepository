@@ -6,21 +6,21 @@ using System.Text.Json;
 
 namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
 {
-    public class AccountRegisterTests : IClassFixture<ApiApp<Program>>
+    public class AccountApiRegisterTests : IClassFixture<ApiApp<Program>>
     {
         private readonly HttpClient _client;
         private readonly AccountDataBuilder _accountDataBuilder;
-        public AccountRegisterTests(ApiApp<Program> apiApp)
+        public AccountApiRegisterTests(ApiApp<Program> apiApp)
         {
             _client = apiApp.CreateClient();
             _accountDataBuilder = new AccountDataBuilder();
         }
 
         [Fact]
-        public async Task RegistrarCuentaBaseDeDatos_DatosValidos_RetornaCuentaDtoRegistradaStatus201()
+        public async Task RegisterAccountInDatabase_WithValidData_ReturnsRegisteredAccountDtoWithStatus201()
         {
             //Arrange
-            var command = _accountDataBuilder.Build();
+            var command = _accountDataBuilder.RegisterCommandBuild();
 
             //Act
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
@@ -36,11 +36,11 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(command.Address, accountDto.Address);
         }
         [Fact]
-        public async Task RegistrarCuentaBaseDeDatos_CuentaExistente_RetornaMensajeErrorStatus409()
+        public async Task RegisterAccountInDatabase_WithExistAccount_ReturnsMessageErrorWithStatus409()
         {
             //Arrange
             var emailTest = "correotest@testing.com";
-            var command = _accountDataBuilder.WithEmail(emailTest).Build();
+            var command = _accountDataBuilder.WithEmail(emailTest).RegisterCommandBuild();
             var messageResponseExpected = "No se pudo hacer el registro";
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
 
