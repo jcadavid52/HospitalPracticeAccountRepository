@@ -1,5 +1,5 @@
 ﻿using HospitalPracticeAccounts.Domain.Entities;
-using HospitalPracticeAccounts.Infrastructure.Adapters.Account;
+using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

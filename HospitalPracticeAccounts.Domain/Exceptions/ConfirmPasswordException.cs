@@ -1,7 +1,10 @@
-﻿namespace HospitalPracticeAccounts.Domain.Exceptions
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace HospitalPracticeAccounts.Domain.Exceptions
 {
     public class ConfirmPasswordException:Exception
     {
+        [ExcludeFromCodeCoverage]
         public ConfirmPasswordException()
         {
 
@@ -10,6 +13,7 @@
         {
         }
 
+        [ExcludeFromCodeCoverage]
         public ConfirmPasswordException(string message, Exception inner) : base(message, inner)
         {
         }

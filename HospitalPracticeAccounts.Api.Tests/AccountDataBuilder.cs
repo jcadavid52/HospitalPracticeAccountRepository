@@ -1,4 +1,4 @@
-﻿using HospitalPracticeAccounts.Aplication.Account.Command;
+﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
@@ -54,9 +54,14 @@ namespace HospitalPracticeAccounts.Api.Tests
             return this;
         }
 
-        public AccountRegisterCommand Build()
+        public AccountRegisterCommand RegisterCommandBuild()
         {
             return new AccountRegisterCommand(_fullName,_email,_phoneNumber,_address,_age,_password,_confirmPassword);
+        }
+
+        public AccountLoginCommand LoginCommandBuild()
+        {
+            return new AccountLoginCommand(_email, _password);
         }
     }
 }

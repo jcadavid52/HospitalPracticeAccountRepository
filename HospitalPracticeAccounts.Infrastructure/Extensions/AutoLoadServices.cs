@@ -1,6 +1,7 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
+using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Infrastructure.Adapters;
-using HospitalPracticeAccounts.Infrastructure.Adapters.Account;
+using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using HospitalPracticeAccounts.Infrastructure.Ports;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -11,6 +12,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Extensions
         public static IServiceCollection AddDomainServices(this IServiceCollection services)
         {
             services.AddTransient(typeof(IIdentityUserRepository), typeof(IdentityUserRepository));
+            services.AddTransient(typeof(IJwtProvider), typeof(JwtProvider));
 
             var _services = AppDomain.CurrentDomain.GetAssemblies()
                 .Where(assembly =>

@@ -1,0 +1,38 @@
+﻿using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.Ports;
+using HospitalPracticeAccounts.Domain.Services;
+using NSubstitute;
+
+namespace HospitalPracticeAccounts.DomainTests.Service
+{
+    public class AccountLoginServiceTests
+    {
+        private readonly IAccountRepository _accountRepository;
+        private readonly AccountLoginService _accountLoginService;
+        private readonly AccountDataBuilder _accountDataBuilder;
+
+        public AccountLoginServiceTests()
+        {
+            _accountRepository = Substitute.For<IAccountRepository>();
+            _accountLoginService = new AccountLoginService(_accountRepository);
+            _accountDataBuilder = new AccountDataBuilder();
+        }
+
+        [Fact]
+        public async Task Login_WithValidData_ReturnsAccount()
+        {
+            var account = _accountDataBuilder.Build();
+            var userName = account.Email;
+            var password = account.Password;
+
+            _accountRepository.LoginAsync(Arg.Any<string>(), Arg.Any<string>()).Returns(account);
+
+            var loginResult = await _accountLoginService.ExecuteAsync(userName,password);
+
+            Assert.Equal(userName, loginResult.Email);
+            Assert.Equal(password, loginResult.Password);
+            Assert.NotNull(loginResult);
+            Assert.IsType<Account>(loginResult);
+        }
+    }
+}

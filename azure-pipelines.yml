@@ -1,15 +1,10 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 pr:
   branches:
     include:
       - develop
 
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'ubuntu-latest'
 
 variables:
   buildConfiguration: 'Release'
@@ -34,15 +29,67 @@ steps:
     arguments: '--configuration $(buildConfiguration)'
 
 - task: DotNetCoreCLI@2
-  displayName: 'Test'
+  displayName: 'Test with coverage'
   inputs:
     command: 'test'
     projects: '**/*Tests.csproj'
-    arguments: '--configuration $(buildConfiguration) --logger trx'
+    arguments: >
+      --configuration $(buildConfiguration)
+      --collect:"XPlat Code Coverage"
+    publishTestResults: true
 
 - task: PublishTestResults@2
+  displayName: 'Publicar resultados de pruebas'
   inputs:
     testResultsFormat: 'VSTest'
     testResultsFiles: '**/TestResults/*.trx'
     failTaskOnFailedTests: true
 
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publicar cobertura de código'
+  inputs:
+    codeCoverageTool: 'Cobertura'
+    summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+
+- script: |
+    sudo apt-get update
+    sudo apt-get install -y libxml2-utils bc
+  displayName: 'Instalar xmllint y bc'
+
+- task: reportgenerator@5
+  displayName: 'Generar reporte HTML de cobertura'
+  inputs:
+    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    targetdir: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    reporttypes: 'HtmlInline_AzurePipelines'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publicar reporte de cobertura como artefacto'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
+    ArtifactName: 'CodeCoverageReport'
+    publishLocation: 'Container'
+
+- script: |
+    echo "Validando cobertura mínima del 80%..."
+    coberturaFile=$(find $(Agent.TempDirectory) -name 'coverage.cobertura.xml' | head -n 1)
+
+    if [ -z "$coberturaFile" ]; then
+      echo "❌ No se encontró el archivo de cobertura."
+      exit 1
+    fi
+
+    echo "Archivo de cobertura encontrado: $coberturaFile"
+    coverage=$(xmllint --xpath "string(//coverage/@line-rate)" "$coberturaFile")
+    percent=$(echo "$coverage * 100" | bc)
+    echo "Cobertura obtenida: $percent%"
+
+    min=80
+    result=$(echo "$percent >= $min" | bc)
+    if [ "$result" -ne 1 ]; then
+      echo "❌ Cobertura insuficiente: $percent%. Se requiere al menos $min%"
+      exit 1
+    else
+      echo "✅ Cobertura suficiente: $percent%"
+    fi
+  displayName: 'Verificar cobertura mínima del 80%'

@@ -7,7 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Account\Query\" />
+    <Compile Remove="Account\Query\**" />
+    <EmbeddedResource Remove="Account\Query\**" />
+    <None Remove="Account\Query\**" />
   </ItemGroup>
 
   <ItemGroup>

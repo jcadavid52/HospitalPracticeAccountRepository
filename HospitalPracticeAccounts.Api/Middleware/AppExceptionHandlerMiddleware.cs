@@ -15,7 +15,7 @@ namespace HospitalPracticeAccounts.Api.Middleware
             { typeof(PropertieLengthException), HttpStatusCode.BadRequest },
             { typeof(PropertieRequiredException), HttpStatusCode.BadRequest },
             { typeof(RegularExpressionsException), HttpStatusCode.BadRequest },
-            { typeof(UnauthorizedAccessException), HttpStatusCode.Unauthorized },
+            { typeof(NoAuthenticateException), HttpStatusCode.Unauthorized },
         };
 
         public AppExceptionHandlerMiddleware(RequestDelegate next, ILogger<AppExceptionHandlerMiddleware> logger)

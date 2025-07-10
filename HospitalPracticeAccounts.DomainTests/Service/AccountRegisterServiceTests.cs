@@ -19,7 +19,7 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         }
 
         [Fact]
-        public async Task RegistrarCuenta_DatosValidos_RetornaCuentaRegistrada()
+        public async Task RegisterAccount_WithValidData_ReturnsRegisteredAccount()
         {
             var account = _accountDataBuilder.Build();
             _accountRepository.AddAsync(Arg.Any<Account>()).Returns(account);
