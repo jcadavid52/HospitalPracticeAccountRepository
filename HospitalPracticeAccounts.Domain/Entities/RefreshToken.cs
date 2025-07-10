@@ -25,7 +25,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public DateTime ExpiresAt { get; } = DateTime.UtcNow.AddDays(7);
         public bool IsRevoked { get; private set; }
         public string? ReplacedByToken { get; private set; }
-        public string UserId
+        public string AccountUserId
         {
             get => _userId;
             init
@@ -33,7 +33,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
                 var trimmedValue = value.Trim();
 
                 if (string.IsNullOrEmpty(trimmedValue))
-                    throw new PropertieRequiredException($"La propiedad '{nameof(UserId)}' es requerida");
+                    throw new PropertieRequiredException($"La propiedad '{nameof(AccountUserId)}' es requerida");
 
                 _userId = trimmedValue;
             }
