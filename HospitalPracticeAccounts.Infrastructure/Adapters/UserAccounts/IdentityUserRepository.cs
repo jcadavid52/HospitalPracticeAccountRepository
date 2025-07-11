@@ -12,6 +12,8 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
             _userManager = userManager;
         }
 
+        public Task<ApplicationAccount?> GetByIdAsync(string id) => _userManager.FindByIdAsync(id);
+
         public async Task<ApplicationAccount?> GetByEmailAsync(string email) => await _userManager.FindByEmailAsync(email);
 
         public async Task<bool> LoginAsync(ApplicationAccount account, string password) => await _userManager.CheckPasswordAsync(account, password);

@@ -13,6 +13,6 @@
         AgeMaximum = 110,
         AgeMinimum = 1,
         PasswordMinLength = 8,
-        PasswordMaxLength = 15
+        PasswordMaxLength = 150
     }
 }

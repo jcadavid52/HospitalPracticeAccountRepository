@@ -112,7 +112,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "Password":
                     accountMinLengthBuild.WithPassword("Pass12*");
-                    accountMaxLengthBuild.WithPassword("PasswordLargoParaTest2025*/");
+                    accountMaxLengthBuild.WithPassword("AQAAAAIAAYagAAAAEFH3xrbKU2KsU3lsxE9Pk6pQyYYTq4Uku2LXdEgiOmubJGuLiCoPWFMPhr9DenUSHw==AQAAAAIAAYagAAAAEFH3xrbKU2KsU3lsxE9Pk6pQyYYTq4Uku2LXdEgiOmubJGuLiCoPWFMPhr9DenUSHw==");
                     break;
             }
 

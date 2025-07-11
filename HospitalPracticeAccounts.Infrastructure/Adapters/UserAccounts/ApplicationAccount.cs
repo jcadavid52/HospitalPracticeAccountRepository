@@ -1,4 +1,5 @@
-﻿using HospitalPracticeAccounts.Domain.Entities;
+﻿using HospitalPracticeAccounts.Domain.Dtos;
+using HospitalPracticeAccounts.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
@@ -9,9 +10,8 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
         public string Address { get; private set; } = default!;
         public int Age { get; private set; }
 
-        public static ApplicationAccount FromDomain(Account account)
+        public static ApplicationAccount FromDomainToAccountIdentity(Account account)
         {
-
             return new ApplicationAccount
             {
                 FullName = account.FullName,
@@ -22,19 +22,18 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
                 UserName = account.Email
             };
         }
-        public static Account FromAccountIdentity(ApplicationAccount account,string password)
+        public static Account FromAccountIdentityToAccount(ApplicationAccount accountIdentity,string? password = null)
         {
-
             return new Account
             {
-                Id = Guid.Parse(account.Id),
-                FullName = account.FullName,
-                Email = account.Email!,
-                PhoneNumber = account.PhoneNumber!,
-                Address = account.Address,
-                Age = account.Age,
-                Password = password,
-                ConfirmPassword = password
+                Id = Guid.Parse(accountIdentity.Id),
+                FullName = accountIdentity.FullName,
+                Email = accountIdentity.Email!,
+                PhoneNumber = accountIdentity.PhoneNumber!,
+                Address = accountIdentity.Address,
+                Age = accountIdentity.Age,
+                Password = password ?? accountIdentity.PasswordHash!,
+                ConfirmPassword = password ?? accountIdentity.PasswordHash!
             };
         }
     }

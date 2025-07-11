@@ -5,7 +5,7 @@ using MediatR;
 
 namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
 {
-    public class AccountLoginCommandHandler(AccountLoginService accountLoginService, IJwtProvider jwtProvider) : IRequestHandler<AccountLoginCommand, LoginResponseDto>
+    public class AccountLoginCommandHandler(AccountLoginService accountLoginService,RefreshTokenGenerateService refreshTokenGenerateService,IJwtProvider jwtProvider, IUnitOfWork unitOfWork) : IRequestHandler<AccountLoginCommand, LoginResponseDto>
     {
         public async Task<LoginResponseDto> Handle(AccountLoginCommand request, CancellationToken cancellationToken)
         {
@@ -13,7 +13,11 @@ namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
             var token = jwtProvider.GenerateToken(account);
             var accountDto = new AccountDto(account.Id, account.FullName, account.Email, account.PhoneNumber, account.Address, account.Age);
 
-            return new LoginResponseDto(token, accountDto);
+            var refreshToken = await refreshTokenGenerateService.ExecuteAsync(account.Id.ToString());
+
+            await unitOfWork.SaveChangesAsync();
+
+            return new LoginResponseDto(token,refreshToken,accountDto);
         }
     }
 }

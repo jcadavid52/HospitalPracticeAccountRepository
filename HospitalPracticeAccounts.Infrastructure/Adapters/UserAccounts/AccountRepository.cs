@@ -9,22 +9,30 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
     [Repository]
     public class AccountRepository(IIdentityUserRepository identityUserRepository) : IAccountRepository
     {
-      public async Task<Account> LoginAsync(string username, string password)
+        public async Task<Account> GetByIdAsync(string id)
         {
-            var accountIdentity = await identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthenticateException("Clave o usuario inválido");
+            var accountIdentity = await identityUserRepository.GetByIdAsync(id) ?? throw new NotFoundException("No se encontró entidad");
+            var account = ApplicationAccount.FromAccountIdentityToAccount(accountIdentity);
+
+            return account;
+        }
+
+        public async Task<Account> LoginAsync(string username, string password)
+        {
+            var accountIdentity = await identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthorizeException("Clave o usuario inválido");
             var access = await identityUserRepository.LoginAsync(accountIdentity, password);
 
             if(!access)
-                throw new NoAuthenticateException("Clave o usuario inválido");
+                throw new NoAuthorizeException("Clave o usuario inválido");
 
-            var account = ApplicationAccount.FromAccountIdentity(accountIdentity,password);
+            var account = ApplicationAccount.FromAccountIdentityToAccount(accountIdentity,password);
 
             return account;
         }
 
         public async Task<Account> AddAsync(Account account)
         {
-            var applicationAccount = ApplicationAccount.FromDomain(account);
+            var applicationAccount = ApplicationAccount.FromDomainToAccountIdentity(account);
             var resultRegister = await identityUserRepository.AddAsync(applicationAccount,account.Password);
 
             if (!resultRegister.Succeeded)

@@ -20,6 +20,16 @@ namespace HospitalPracticeAccounts.Api.Controllers
             return Ok(responseLogin);
         }
 
+        [HttpPost("refresh-token")]
+        [ProducesResponseType(typeof(AccountDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command)
+        {
+            var responseRefreshToken = await mediator.Send(command);
+            return Ok(responseRefreshToken);
+        }
+
         //Registro y verificación
         [HttpPost("Register")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status201Created)]

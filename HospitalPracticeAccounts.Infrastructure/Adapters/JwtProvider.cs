@@ -1,4 +1,5 @@
-﻿using HospitalPracticeAccounts.Domain.Ports;
+﻿using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.Ports;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -9,7 +10,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters
 {
     public class JwtProvider(IConfiguration config) : IJwtProvider
     {
-        public string GenerateToken(Domain.Entities.Account account)
+        public string GenerateToken(Account account)
         {
             var claims = new[]
             {
