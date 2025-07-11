@@ -25,7 +25,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public DateTime ExpiresAt { get; } = DateTime.UtcNow.AddDays(7);
         public bool IsRevoked { get; private set; }
         public string? ReplacedByToken { get; private set; }
-        public string AccountUserId
+        public required string AccountUserId
         {
             get => _userId;
             init
