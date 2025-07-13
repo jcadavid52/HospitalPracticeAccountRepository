@@ -16,5 +16,5 @@ namespace HospitalPracticeAccounts.Domain.Services
             refreshToken.Revoke();
             refreshTokenRepository.Update(refreshToken);
         }
-    }
+    }   
 }

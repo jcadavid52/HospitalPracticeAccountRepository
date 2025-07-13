@@ -44,6 +44,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal(commandLogin.User, loginResponseDto.Account.Email);
             Assert.False(string.IsNullOrEmpty(loginResponseDto.Token));
+            Assert.False(string.IsNullOrEmpty(loginResponseDto.RefreshToken));
         }
 
         [Fact]
