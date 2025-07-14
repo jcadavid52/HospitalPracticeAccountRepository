@@ -21,8 +21,8 @@ namespace HospitalPracticeAccounts.Domain.Entities
                 _token = trimmedValue;
             }
         }
-        public DateTime CreatedAt { get; } = DateTime.UtcNow;
-        public DateTime ExpiresAt { get; } = DateTime.UtcNow.AddDays(7);
+        public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+        public DateTime ExpiresAt { get; private set; } = DateTime.UtcNow.AddDays(7);
         public bool IsRevoked { get; private set; }
         public string? ReplacedByToken { get; private set; }
         public required string AccountUserId
