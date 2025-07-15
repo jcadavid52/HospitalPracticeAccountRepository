@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
+using HospitalPracticeAccounts.Domain.Entities;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
@@ -62,6 +63,21 @@ namespace HospitalPracticeAccounts.Api.Tests
         public AccountLoginCommand LoginCommandBuild()
         {
             return new AccountLoginCommand(_email, _password);
+        }
+
+        public Account Build()
+        {
+            return new Account
+            {
+                Id = Guid.NewGuid(),
+                FullName = _fullName,
+                Email = _email,
+                PhoneNumber = _phoneNumber,
+                Address = _address,
+                Age = _age,
+                Password = _password,
+                ConfirmPassword = _confirmPassword,
+            };
         }
     }
 }
