@@ -68,5 +68,29 @@ namespace HospitalPracticeAccounts.DomainTests
                 ConfirmPassword = _confirmPassword,
             };
         }
+
+        public IEnumerable<Account>  Build(int? count = 10)
+        {
+            var accounts = new List<Account>();
+
+            for (int i = 0; i < count; i++)
+            {
+                var account = new Account
+                {
+                    Id = Guid.NewGuid(),
+                    FullName = $"testdata{i}" + _fullName,
+                    Email = $"testdata{i}" + _email,
+                    PhoneNumber = _phoneNumber,
+                    Address = $"testdata{i}" + _address,
+                    Age = _age + 20 + i,
+                    Password = $"testdata{i}" + _password,
+                    ConfirmPassword = $"testdata{i}" + _confirmPassword,
+                };
+
+                accounts.Add(account);
+            }
+
+            return accounts;
+        }
     }
 }
