@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
+using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Tasks;
 
@@ -18,29 +20,6 @@ namespace HospitalPracticeAccounts.Api.Tests
         private const string _accountApiPath = "/api/Account";
 
         public static string AccountApiPath { get; } = _accountApiPath;
-
-        private readonly AccountDataBuilder _accountDataBuilder;
-
-        public ApiApp()
-        {
-            _accountDataBuilder = new AccountDataBuilder();
-        }
-
-        public async Task SeedDatabase(string email)
-        {
-            var serviceCollection = GetServiceCollection();
-            using var scope = serviceCollection.CreateScope();
-            var accountRepository = scope.ServiceProvider.GetRequiredService<IAccountRepository>();
-            var context = scope.ServiceProvider.GetRequiredService<DataContext>();
-
-            if (!context.AccountUsers.Any())
-            {
-                var account = _accountDataBuilder.WithEmail(email).Build();
-
-                await accountRepository.AddAsync(account);
-                await context.SaveChangesAsync();
-            }
-        }
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -64,9 +43,9 @@ namespace HospitalPracticeAccounts.Api.Tests
             });
         }
 
-        private IServiceProvider GetServiceCollection()
+        public static void GenerateAutorization(HttpClient client, string token)
         {
-            return Services;
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",token);
         }
     }
 }
