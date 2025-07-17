@@ -1,0 +1,68 @@
+﻿using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.Ports;
+using HospitalPracticeAccounts.Infrastructure.DataSource;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace HospitalPracticeAccounts.Api.Tests
+{
+    public class AccountSeedDatabaseMemory:ApiApp<Program>
+    {
+        private readonly AccountDataBuilder _accountDataBuilder;
+
+        public Account Account { get; private set; } = new Account()
+        {
+            Id = Guid.NewGuid(),
+            FullName = "defaultaccounttest",
+            PhoneNumber = "3125856565",
+            Email = "defaultaccounttest@test.com",
+            Address = "calle test 20",
+            Age = 30,
+            Password = "Pasword123*",
+            ConfirmPassword = "Pasword123*",
+        };
+
+        public AccountSeedDatabaseMemory()
+        {
+            _accountDataBuilder = new AccountDataBuilder();
+        }
+
+        public async Task SeedAccountDatabase(string email)
+        {
+            var serviceCollection = GetServiceCollection();
+            using var scope = serviceCollection.CreateScope();
+            var accountRepository = scope.ServiceProvider.GetRequiredService<IAccountRepository>();
+            var context = scope.ServiceProvider.GetRequiredService<DataContext>();
+
+            var account = _accountDataBuilder.WithEmail(email).Build();
+
+            await accountRepository.AddAsync(account);
+            await context.SaveChangesAsync();
+
+            Account = account;
+        }
+
+        public async Task SeedManyAccountsDatabase(int? amount = 10)
+        {
+            var serviceCollection = GetServiceCollection();
+            using var scope = serviceCollection.CreateScope();
+            var accountRepository = scope.ServiceProvider.GetRequiredService<IAccountRepository>();
+            var context = scope.ServiceProvider.GetRequiredService<DataContext>();
+
+            if (!context.AccountUsers.Any())
+            {
+                for (int i = 0; i < amount; i++)
+                {
+                    var account = _accountDataBuilder.WithEmail($"defaultaccounttest{i}@test.com").Build();
+                    await accountRepository.AddAsync(account);
+                }
+            }
+
+            await context.SaveChangesAsync();
+        }
+
+        private IServiceProvider GetServiceCollection()
+        {
+            return Services;
+        }
+    }
+}
