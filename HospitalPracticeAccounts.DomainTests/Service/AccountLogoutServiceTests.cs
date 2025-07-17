@@ -26,13 +26,13 @@ namespace HospitalPracticeAccounts.DomainTests.Service
             var accountUserId = Guid.NewGuid().ToString();
             var refreshTokens = _refreshTokenDataBuilder.WithAccountUserId(accountUserId).Build(amountRefreshTokens);
 
-            _refreshTokenRepositoryMock.GetActiveByUserId(accountUserId).Returns(refreshTokens);
+            _refreshTokenRepositoryMock.GetActiveByUserIdAsync(accountUserId).Returns(refreshTokens);
 
             await _accountLogoutService.ExecuteAsync(accountUserId);
 
 
             Assert.Equal(amountRefreshTokens, refreshTokens.Count());
-            await _refreshTokenRepositoryMock.Received(1).GetActiveByUserId(accountUserId);
+            await _refreshTokenRepositoryMock.Received(1).GetActiveByUserIdAsync(accountUserId);
         }
 
         [Fact]
@@ -42,7 +42,7 @@ namespace HospitalPracticeAccounts.DomainTests.Service
             var accountUserId = Guid.NewGuid().ToString();
             var refreshTokens = _refreshTokenDataBuilder.WithAccountUserId(accountUserId).Build(amountRefreshTokens);
 
-            _refreshTokenRepositoryMock.GetActiveByUserId(accountUserId).Returns(refreshTokens);
+            _refreshTokenRepositoryMock.GetActiveByUserIdAsync(accountUserId).Returns(refreshTokens);
 
             await _accountLogoutService.ExecuteAsync(accountUserId);
 
@@ -55,7 +55,7 @@ namespace HospitalPracticeAccounts.DomainTests.Service
             var accountUserId = Guid.NewGuid().ToString();
             var refreshTokens = _refreshTokenDataBuilder.WithAccountUserId(accountUserId).Build(amountRefreshTokens);
 
-            _refreshTokenRepositoryMock.GetActiveByUserId(accountUserId).Returns(refreshTokens);
+            _refreshTokenRepositoryMock.GetActiveByUserIdAsync(accountUserId).Returns(refreshTokens);
 
             await _accountLogoutService.ExecuteAsync(accountUserId);
 
