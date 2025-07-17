@@ -5,6 +5,7 @@ namespace HospitalPracticeAccounts.Api.Tests
 {
     public class AccountDataBuilder
     {
+        private Guid _id = Guid.NewGuid();
         private string _fullName = "Name Test";
         private string _email = "emailtest@test.com";
         private string _phoneNumber = "3129980909";
@@ -12,6 +13,12 @@ namespace HospitalPracticeAccounts.Api.Tests
         private int _age = 30;
         private string _password = "Colombia2025*";
         private string _confirmPassword = "Colombia2025*";
+
+        public AccountDataBuilder WithId(string id)
+        {
+            _id = Guid.Parse(id);
+            return this;
+        }
 
         public AccountDataBuilder WithFullName(string fullName)
         {
@@ -65,11 +72,16 @@ namespace HospitalPracticeAccounts.Api.Tests
             return new AccountLoginCommand(_email, _password);
         }
 
+        public AccountLogoutCommand LogoutCommandBuild()
+        {
+            return new AccountLogoutCommand(_id.ToString());
+        }
+
         public Account Build()
         {
             return new Account
             {
-                Id = Guid.NewGuid(),
+                Id = _id,
                 FullName = _fullName,
                 Email = _email,
                 PhoneNumber = _phoneNumber,
