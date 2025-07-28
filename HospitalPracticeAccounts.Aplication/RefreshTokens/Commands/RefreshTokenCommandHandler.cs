@@ -3,7 +3,7 @@ using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Domain.Services;
 using MediatR;
 
-namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
+namespace HospitalPracticeAccounts.Aplication.RefreshTokens.Commands
 {
     public class RefreshTokenCommandHandler(RefreshTokenRevokeService refreshTokenRevokeService,RefreshTokenGenerateService refreshTokenGenerateService, IJwtProvider jwtProvider, IAccountRepository accountRepository, IRefreshTokenRepository refreshTokenRepository, IUnitOfWork unitOfWork) : IRequestHandler<RefreshTokenCommand, RefreshTokenResponseDto>
     {

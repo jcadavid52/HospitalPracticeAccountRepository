@@ -1,7 +1,7 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
 using MediatR;
 
-namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
+namespace HospitalPracticeAccounts.Aplication.RefreshTokens.Commands
 {
     public record RefreshTokenCommand(string RefreshToken):IRequest<RefreshTokenResponseDto>;
 }

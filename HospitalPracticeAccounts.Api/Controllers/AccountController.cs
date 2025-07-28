@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
+using HospitalPracticeAccounts.Aplication.RefreshTokens.Commands;
 using HospitalPracticeAccounts.Domain.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
