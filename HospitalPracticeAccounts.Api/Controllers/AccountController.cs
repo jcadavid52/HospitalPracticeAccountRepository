@@ -13,7 +13,7 @@ namespace HospitalPracticeAccounts.Api.Controllers
     public class AccountController(IMediator mediator) : ControllerBase
     {
         //Autenticación
-        [HttpPost("Login")]
+        [HttpPost("login")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status401Unauthorized)]
@@ -48,7 +48,7 @@ namespace HospitalPracticeAccounts.Api.Controllers
         }
 
         //Registro y verificación
-        [HttpPost("Register")]
+        [HttpPost("register")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]

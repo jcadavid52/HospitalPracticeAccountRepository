@@ -29,7 +29,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            var responseClientLogin = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            var responseClientLogin = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             responseClientLogin.EnsureSuccessStatusCode();
             var loginResponseDto = await responseClientLogin.Content.ReadFromJsonAsync<LoginResponseDto>();
 

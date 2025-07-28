@@ -35,9 +35,9 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                 .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", accountRegisterCommand);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", accountRegisterCommand);
 
-            var responseLoginApi = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", accountLoginCommand);
+            var responseLoginApi = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", accountLoginCommand);
 
             var loginResponseDto = await responseLoginApi.Content.ReadFromJsonAsync<LoginResponseDto>();
             var refreshTokenCommand = _refreshTokenDataBuilder.WithToken(loginResponseDto!.RefreshToken).RefreshTokenCommandBuild();

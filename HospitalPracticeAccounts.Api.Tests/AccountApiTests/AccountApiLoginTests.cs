@@ -34,8 +34,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                 .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             var loginResponseDto = await response.Content.ReadFromJsonAsync<LoginResponseDto>();
 
             //Assert
@@ -66,8 +66,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 
@@ -93,8 +93,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 

@@ -23,7 +23,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             var command = _accountDataBuilder.RegisterCommandBuild();
 
             //Act
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
             var accountDto = await response.Content.ReadFromJsonAsync<AccountDto>();
 
             //Assert
@@ -45,9 +45,9 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
 
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
             var errors = json.RootElement.GetProperty("errors");
