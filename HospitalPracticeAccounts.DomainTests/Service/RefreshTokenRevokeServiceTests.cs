@@ -3,7 +3,6 @@ using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Domain.Services;
 using NSubstitute;
-using System.Threading.Tasks;
 
 namespace HospitalPracticeAccounts.DomainTests.Service
 {

@@ -1,17 +1,9 @@
-﻿using HospitalPracticeAccounts.Domain.Entities;
-using HospitalPracticeAccounts.Domain.Ports;
-using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
-using HospitalPracticeAccounts.Infrastructure.DataSource;
+﻿using HospitalPracticeAccounts.Infrastructure.DataSource;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
-using System.Collections.Generic;
 using System.Net.Http.Headers;
-using System.Runtime.Intrinsics.X86;
-using System.Threading.Tasks;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
