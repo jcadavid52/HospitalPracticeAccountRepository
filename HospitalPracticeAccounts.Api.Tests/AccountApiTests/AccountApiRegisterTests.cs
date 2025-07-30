@@ -35,6 +35,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(command.Age, accountDto.Age);
             Assert.Equal(command.Address, accountDto.Address);
         }
+
         [Fact]
         public async Task RegisterAccountInDatabase_WithExistAccount_ReturnsMessageErrorWithStatus409()
         {
@@ -57,6 +58,28 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
             Assert.Equal(messageResponseExpected, messageResponse);
             Assert.Equal(errorDescriptionExpected, errorDescription);
+        }
+
+        [Fact]
+        public async Task RegisterAccountInDatabase_WithMessagePasswordNoMatch_ReturnsStatus400()
+        {
+            //Arrange
+            var expectedMessage = "Las contraseñas no coinciden";
+
+            var command = _accountDataBuilder
+                           .WithPassword("Colombia2025*")
+                           .WithConfirmPassword("Colombia2025")
+                           .RegisterCommandBuild();
+
+            //Act
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            var messageResponse = json.RootElement.GetProperty("message").GetString();
+
+            //Assert
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Equal(expectedMessage, messageResponse);
         }
     }
 }

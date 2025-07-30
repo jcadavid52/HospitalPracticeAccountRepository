@@ -24,8 +24,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
 
             var commandLogout = _accountDataBuilder.WithId(_accountSeedDatabaseMemory.Account.Id.ToString()).LogoutCommandBuild();
             var commandLogin = _accountDataBuilder
-                               .WithPassword(_accountSeedDatabaseMemory.Account.Password)
-                               .WithEmail(_accountSeedDatabaseMemory.Account.Email)
+                               .WithPassword(_accountSeedDatabaseMemory.Account.Password.Value)
+                               .WithEmail(_accountSeedDatabaseMemory.Account.Email.Value)
                                .LoginCommandBuild();
 
             //Act

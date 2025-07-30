@@ -22,15 +22,15 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         public async Task Login_WithValidData_ReturnsAccount()
         {
             var account = _accountDataBuilder.Build();
-            var userName = account.Email;
-            var password = account.Password;
+            var userName = account.Email.Value;
+            var password = account.Password.Value;
 
             _accountRepository.LoginAsync(Arg.Any<string>(), Arg.Any<string>()).Returns(account);
 
             var loginResult = await _accountLoginService.ExecuteAsync(userName,password);
 
-            Assert.Equal(userName, loginResult.Email);
-            Assert.Equal(password, loginResult.Password);
+            Assert.Equal(userName, loginResult.Email.Value);
+            Assert.Equal(password, loginResult.Password.Value);
             Assert.NotNull(loginResult);
             Assert.IsType<Account>(loginResult);
         }

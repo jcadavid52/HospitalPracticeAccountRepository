@@ -33,7 +33,6 @@ namespace HospitalPracticeAccounts.DomainTests.Service
             Assert.Equal(account.PhoneNumber,accountResult.PhoneNumber);
             Assert.Equal(account.Address,accountResult.Address);
             Assert.Equal(account.Password,accountResult.Password);
-            Assert.Equal(account.ConfirmPassword,accountResult.ConfirmPassword);
         }
     }
 }

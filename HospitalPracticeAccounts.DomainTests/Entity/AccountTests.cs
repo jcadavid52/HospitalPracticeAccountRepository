@@ -20,7 +20,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             var address = "Dirección válida";
             var age = 30;
             var password = "Colombia123*";
-            var confirmPassword = "Colombia123*";
 
             var account = _accountDataBuilder
                             .WithFullName(fullName)
@@ -29,16 +28,14 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                             .WithAddress(address)
                             .WithAge(age)
                             .WithPassword(password)
-                            .WithConfirmPassword(confirmPassword)
                             .Build();
 
-            Assert.Equal(account.FullName,fullName);
-            Assert.Equal(account.Email,email);
-            Assert.Equal(account.PhoneNumber,phoneNumber);
-            Assert.Equal(account.Address,address);
-            Assert.Equal(account.Age,age);
-            Assert.Equal(account.Password,password);
-            Assert.Equal(account.ConfirmPassword,confirmPassword);
+            Assert.Equal(account.FullName.Value,fullName);
+            Assert.Equal(account.Email.Value,email);
+            Assert.Equal(account.PhoneNumber.Value,phoneNumber);
+            Assert.Equal(account.Address.Value,address);
+            Assert.Equal(account.Age.Value,age);
+            Assert.Equal(account.Password.Value,password);
         }
 
         [Theory]
@@ -47,7 +44,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("PhoneNumber")]
         [InlineData("Address")]
         [InlineData("Password")]
-        [InlineData("ConfirmPassword")]
         public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
             switch (invalidPropertie)
@@ -66,9 +62,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "Password":
                     _accountDataBuilder.WithPassword("");
-                    break;
-                case "ConfirmPassword":
-                    _accountDataBuilder.WithConfirmPassword("");
                     break;
             }
 
@@ -168,18 +161,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             });
 
             var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
-            Assert.Equal(expectedMessage, exception.Message);
-        }
-
-        [Fact]
-        public void CreateAccount_WithMismatchedPasswords_ReturnsPasswordsDoNotMatchMessage()
-        {
-            var exception = Assert.Throws<ConfirmPasswordException>(() =>
-            {
-                _accountDataBuilder.WithConfirmPassword("Colombia123").Build();
-            });
-
-            var expectedMessage = "Las contraseñas no coinciden";
             Assert.Equal(expectedMessage, exception.Message);
         }
     }

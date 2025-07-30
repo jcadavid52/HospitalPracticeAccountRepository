@@ -33,7 +33,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
         public async Task<Account> AddAsync(Account account)
         {
             var applicationAccount = ApplicationAccount.FromDomainToAccountIdentity(account);
-            var resultRegister = await identityUserRepository.AddAsync(applicationAccount,account.Password);
+            var resultRegister = await identityUserRepository.AddAsync(applicationAccount,account.Password.Value);
 
             if (!resultRegister.Succeeded)
             {

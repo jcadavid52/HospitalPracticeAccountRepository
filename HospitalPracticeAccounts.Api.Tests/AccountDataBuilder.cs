@@ -1,5 +1,6 @@
 ﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
 using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.ValueObjects;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
@@ -82,13 +83,12 @@ namespace HospitalPracticeAccounts.Api.Tests
             return new Account
             {
                 Id = _id,
-                FullName = _fullName,
-                Email = _email,
-                PhoneNumber = _phoneNumber,
-                Address = _address,
-                Age = _age,
-                Password = _password,
-                ConfirmPassword = _confirmPassword,
+                FullName = new FullName(_fullName),
+                Email = new Email(_email),
+                PhoneNumber = new PhoneNumber(_phoneNumber),
+                Address = new Address(_address),
+                Age = new Age(_age),
+                Password = new Password(_password),
             };
         }
     }

@@ -1,5 +1,6 @@
 ﻿using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Ports;
+using HospitalPracticeAccounts.Domain.ValueObjects;
 using HospitalPracticeAccounts.Infrastructure.DataSource;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,13 +13,12 @@ namespace HospitalPracticeAccounts.Api.Tests
         public Account Account { get; private set; } = new Account()
         {
             Id = Guid.NewGuid(),
-            FullName = "defaultaccounttest",
-            PhoneNumber = "3125856565",
-            Email = "defaultaccounttest@test.com",
-            Address = "calle test 20",
-            Age = 30,
-            Password = "Pasword123*",
-            ConfirmPassword = "Pasword123*",
+            FullName = new FullName("defaultaccounttest"),
+            PhoneNumber = new PhoneNumber("3125856565"),
+            Email = new Email("defaultaccounttest@test.com"),
+            Address = new Address("calle test 20"),
+            Age = new Age(30),
+            Password = new Password("Pasword123*"),
         };
 
         public AccountSeedDatabaseMemory()

@@ -1,5 +1,6 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
 using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.ValueObjects;
 using Microsoft.AspNetCore.Identity;
 
 namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
@@ -14,12 +15,12 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
         {
             return new ApplicationAccount
             {
-                FullName = account.FullName,
-                Email = account.Email,
-                PhoneNumber = account.PhoneNumber,
-                Address = account.Address,
-                Age = account.Age,
-                UserName = account.Email
+                FullName = account.FullName.Value,
+                Email = account.Email.Value,
+                PhoneNumber = account.PhoneNumber.Value,
+                Address = account.Address.Value,
+                Age = account.Age.Value,
+                UserName = account.Email.Value
             };
         }
         public static Account FromAccountIdentityToAccount(ApplicationAccount accountIdentity,string? password = null)
@@ -27,13 +28,12 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
             return new Account
             {
                 Id = Guid.Parse(accountIdentity.Id),
-                FullName = accountIdentity.FullName,
-                Email = accountIdentity.Email!,
-                PhoneNumber = accountIdentity.PhoneNumber!,
-                Address = accountIdentity.Address,
-                Age = accountIdentity.Age,
-                Password = password ?? accountIdentity.PasswordHash!,
-                ConfirmPassword = password ?? accountIdentity.PasswordHash!
+                FullName = new FullName(accountIdentity.FullName),
+                Email = new Email(accountIdentity.Email!),
+                PhoneNumber = new PhoneNumber(accountIdentity.PhoneNumber!),
+                Address = new Address(accountIdentity.Address),
+                Age = new Age(accountIdentity.Age),
+                Password = new Password(password ?? accountIdentity.PasswordHash!),
             };
         }
     }
