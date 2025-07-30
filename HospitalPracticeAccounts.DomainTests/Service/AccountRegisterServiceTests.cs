@@ -21,11 +21,14 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         [Fact]
         public async Task RegisterAccount_WithValidData_ReturnsRegisteredAccount()
         {
+            // Arrange
             var account = _accountDataBuilder.Build();
             _accountRepository.AddAsync(Arg.Any<Account>()).Returns(account);
 
+            // Act
             var accountResult = await _accountRegisterService.ExecuteAsync(account);
 
+            // Assert
             Assert.NotNull(accountResult);
             Assert.Equal(account.Id,accountResult.Id);
             Assert.Equal(account.FullName,accountResult.FullName);

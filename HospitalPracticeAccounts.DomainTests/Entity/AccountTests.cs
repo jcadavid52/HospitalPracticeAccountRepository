@@ -14,6 +14,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [Fact]
         public void CreateAccount_ValidData_ReturnsValidObject()
         {
+            //Arrange
             var fullName = "Nombre válido";
             var email = "email@test.com";
             var phoneNumber = "3001234567";
@@ -29,6 +30,8 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                             .WithAge(age)
                             .WithPassword(password)
                             .Build();
+
+            //Act & Assert
 
             Assert.Equal(account.FullName.Value,fullName);
             Assert.Equal(account.Email.Value,email);
@@ -46,6 +49,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Password")]
         public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
+            // Arrange
             switch (invalidPropertie)
             {
                 case "FullName":
@@ -65,12 +69,16 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
             }
 
+            //Act
+
             var exception = Assert.Throws<PropertieRequiredException>(() =>
             {
                 _accountDataBuilder.Build();
             });
 
             var expectedMessage = $"La propiedad '{invalidPropertie}' es requerida";
+
+            // Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
 
@@ -82,6 +90,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Password", (int)AccountPropertiesConfig.PasswordMinLength, (int)AccountPropertiesConfig.PasswordMaxLength)]
         public void CreateAccount_WithMinAndMaxLengthProperty_ReturnsCharacterLengthValidationMessage(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
         {
+            // Arrange
             var accountMaxLengthBuild = new AccountDataBuilder();
             var accountMinLengthBuild = new AccountDataBuilder();
 
@@ -109,6 +118,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
             }
 
+            //Act
             var exceptionMinLength = Assert.Throws<PropertieLengthException>(() =>
             {
                 accountMinLengthBuild.Build();
@@ -119,6 +129,8 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             });
 
             var expectedMessage = $"La propiedad '{invalidPropertie}' debe tener entre {MinimumLengthPropertie} y {MaximumLengthPropertie} caracteres";
+
+            // Assert
             Assert.Equal(expectedMessage, exceptionMinLength.Message);
             Assert.Equal(expectedMessage, exceptionMaxLength.Message);
         }
@@ -129,6 +141,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("PhoneNumber", "teléfono inválido")]
         public void CreateAccount_WithInvalidProperty_ReturnsInvalidPropertyMessage(string invalidPropertie, string expectedMessage)
         {
+            //Arrange
             switch (invalidPropertie)
             {
                 case "Email":
@@ -142,11 +155,13 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
             }
 
+            //Act
             var exception = Assert.Throws<RegularExpressionsException>(() =>
             {
                 _accountDataBuilder.Build();
             });
 
+            //Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
 
@@ -155,12 +170,15 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData(120)]
         public void CreateAccount_WithAgeOutsideValidRange_ReturnsValidAgeRangeMessage(int invalidAge)
         {
+            //Arrange & Act
             var exception = Assert.Throws<PropertieLengthException>(() =>
             {
                 _accountDataBuilder.WithAge(invalidAge).Build();
             });
 
             var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
+
+            //Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
     }

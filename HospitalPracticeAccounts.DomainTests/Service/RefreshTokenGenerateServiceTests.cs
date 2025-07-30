@@ -21,10 +21,13 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         [Fact]
         public async Task AddAsync_ShouldCallAddAsync_ReturnsRefreshToken()
         {
+            // Arrange
             var refreshToken = _refreshTokenDataBuilder.Build();
 
+            //Act
             var refreshTokenResult = await _refreshTokenGenerateService.ExecuteAsync(refreshToken.AccountUserId);
 
+            //Assert
             await _refreshTokenRepositoryMock.Received(1).AddAsync(Arg.Any<RefreshToken>());
             Assert.False(string.IsNullOrWhiteSpace(refreshTokenResult));
         }

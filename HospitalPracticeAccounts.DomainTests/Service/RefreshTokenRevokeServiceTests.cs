@@ -22,26 +22,32 @@ namespace HospitalPracticeAccounts.DomainTests.Service
         [Fact]
         public void Execute_ShouldCallUpdate_Success()
         {
+            // Arrange
             var refreshToken = _refreshTokenDataBuilder.Build();
 
+            //Act
             _refreshTokenRepositoryMock.Update(Arg.Any<RefreshToken>());
             _refreshTokenRevokeService.Execute(refreshToken);
 
+            //Assert
             _refreshTokenRepositoryMock.Received(1).Update(Arg.Any<RefreshToken>());
         }
 
         [Fact]
         public void Execute_WithPropertyRevoked_ShouldShowMessageException()
         {
+            //Arrange
             var refreshToken = _refreshTokenDataBuilder.Build();
             var messageExceptionExpected = "Refresh token inválido o expirado";
             refreshToken.Revoke();
 
+            //Act
             var exception = Assert.Throws<NoAuthorizeException>(() =>
             {
                 _refreshTokenRevokeService.Execute(refreshToken);
             });
 
+            //Assert
             Assert.True(refreshToken.IsRevoked);
             Assert.Equal(messageExceptionExpected, exception.Message);
         }
