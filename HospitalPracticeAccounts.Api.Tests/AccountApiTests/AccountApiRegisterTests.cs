@@ -19,7 +19,9 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task RegisterAccountInDatabase_WithValidData_ReturnsRegisteredAccountDtoWithStatus201()
         {
             //Arrange
-            var command = _accountDataBuilder.RegisterCommandBuild();
+            var command = _accountDataBuilder
+                           .WithDocument("888885525")
+                           .RegisterCommandBuild();
 
             //Act
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
