@@ -27,6 +27,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
 
             var accountRegisterCommand = _accountDataBuilder
                 .WithEmail(emailTest)
+                .WithDocument("103768585")
                 .RegisterCommandBuild();
 
             var accountLoginCommand = _accountDataBuilder
