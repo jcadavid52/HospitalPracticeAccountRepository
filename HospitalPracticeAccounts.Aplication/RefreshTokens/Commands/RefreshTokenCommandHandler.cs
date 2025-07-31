@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
+using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Domain.Services;
 using MediatR;
@@ -9,7 +10,7 @@ namespace HospitalPracticeAccounts.Aplication.RefreshTokens.Commands
     {
         public async Task<RefreshTokenResponseDto> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
         {
-            var existingToken = await refreshTokenRepository.GetByTokenAsync(request.RefreshToken);
+            var existingToken = await refreshTokenRepository.GetByTokenAsync(request.RefreshToken) ?? throw new NotFoundException("No se encontró entidad");
             refreshTokenRevokeService.Execute(existingToken!);
 
             var account = await accountRepository.GetByIdAsync(existingToken!.AccountUserId);

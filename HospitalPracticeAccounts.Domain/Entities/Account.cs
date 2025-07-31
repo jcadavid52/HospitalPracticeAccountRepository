@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
+using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.ValueObjects;
 
 namespace HospitalPracticeAccounts.Domain.Entities
@@ -6,6 +7,8 @@ namespace HospitalPracticeAccounts.Domain.Entities
     public class Account : DomainEntity
     {
         public required FullName FullName { get; init; }
+
+        public required Document Document { get; init; }
 
         public required Email Email { get; init; }
 
@@ -20,5 +23,11 @@ namespace HospitalPracticeAccounts.Domain.Entities
         public bool IsActive { get; private set; } = true;
 
         public void Deactivate() => IsActive = false;
+
+        public static void ValidateExistenceByDocument(string? document)
+        {
+            if (document != null)
+                throw new ExistenceDocumentException($"el documento '{document}' ya se encuentra registrado");
+        }
     }
 }

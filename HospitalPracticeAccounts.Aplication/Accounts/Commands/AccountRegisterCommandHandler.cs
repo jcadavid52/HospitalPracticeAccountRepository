@@ -19,13 +19,14 @@ namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
                 FullName = new FullName(request.FullName),
                 Email = new Email(request.Email),
                 PhoneNumber = new PhoneNumber(request.PhoneNumber),
+                Document = new Document(request.Document),
                 Address = new Address(request.Address),
                 Age = new Age(request.Age),
                 Password = new Password(request.Password)
             };
 
             var accountResult = await accountRegisterService.ExecuteAsync(account);
-            return new AccountDto(accountResult.Id,accountResult.FullName.Value,accountResult.Email.Value,accountResult.PhoneNumber.Value,accountResult.Address.Value,accountResult.Age.Value);
+            return new AccountDto(accountResult.Id,accountResult.FullName.Value,accountResult.Document.Value,accountResult.Email.Value,accountResult.PhoneNumber.Value,accountResult.Address.Value,accountResult.Age.Value);
         }
     }
 }

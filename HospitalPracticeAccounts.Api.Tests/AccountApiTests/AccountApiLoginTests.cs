@@ -22,9 +22,11 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             //Arrange
             var userName = "correotest1@testing.com";
             var password = "Colombia2025*";
+            var document = "45869653125";
 
             var commandRegister = _accountDataBuilder
                        .WithEmail(userName)
+                       .WithDocument(document)
                        .WithPassword(password)
                        .RegisterCommandBuild();
 

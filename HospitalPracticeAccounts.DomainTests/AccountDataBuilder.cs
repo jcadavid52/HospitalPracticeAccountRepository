@@ -6,6 +6,7 @@ namespace HospitalPracticeAccounts.DomainTests
     public class AccountDataBuilder
     {
         private string _fullName = "Name Test";
+        private string _document = "14565869";
         private string _email = "emailtest@test.com";
         private string _phoneNumber = "3129980909";
         private string _address = "calle 20 valida";
@@ -15,6 +16,11 @@ namespace HospitalPracticeAccounts.DomainTests
         public AccountDataBuilder WithFullName(string fullName)
         {
             _fullName = fullName;
+            return this;
+        }
+        public AccountDataBuilder WithDocument(string document)
+        {
+            _document = document;
             return this;
         }
 
@@ -54,6 +60,7 @@ namespace HospitalPracticeAccounts.DomainTests
             {
                 Id = Guid.NewGuid(),
                 FullName = new FullName(_fullName),
+                Document = new Document(_document),
                 Email = new Email(_email),
                 PhoneNumber = new PhoneNumber(_phoneNumber),
                 Address = new Address(_address),
@@ -72,6 +79,7 @@ namespace HospitalPracticeAccounts.DomainTests
                 {
                     Id = Guid.NewGuid(),
                     FullName = new FullName($"testdata{i}" + _fullName),
+                    Document = new Document($"{i+1}" + _document),
                     Email = new Email($"testdata{i}" + _email),
                     PhoneNumber = new PhoneNumber(_phoneNumber),
                     Address = new Address($"testdata{i}" + _address),

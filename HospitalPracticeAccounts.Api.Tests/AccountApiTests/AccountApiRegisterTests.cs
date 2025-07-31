@@ -40,12 +40,20 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         {
             //Arrange
             var emailTest = "correotest@testing.com";
-            var command = _accountDataBuilder.WithEmail(emailTest).RegisterCommandBuild();
+            var documentTest = "103764677";
+            var command = _accountDataBuilder
+                          .WithEmail(emailTest)
+                          .WithDocument(documentTest)
+                          .RegisterCommandBuild();
             var messageResponseExpected = "No se pudo hacer el registro";
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
 
             //Act
             await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+
+            command = _accountDataBuilder
+                        .WithDocument("78789632")
+                        .RegisterCommandBuild();
 
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());

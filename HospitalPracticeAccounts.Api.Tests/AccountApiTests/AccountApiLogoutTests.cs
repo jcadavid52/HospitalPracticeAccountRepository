@@ -20,7 +20,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task LogoutApi_WithValidAuthorizacion_ReturnsStatus200()
         {
             //Arrange
-            await _accountSeedDatabaseMemory.SeedAccountDatabase("testseeddatabase@test.com");
+            await _accountSeedDatabaseMemory.SeedAccountDatabase("testseeddatabase@test.com","1856663333");
 
             var commandLogout = _accountDataBuilder.WithId(_accountSeedDatabaseMemory.Account.Id.ToString()).LogoutCommandBuild();
             var commandLogin = _accountDataBuilder
@@ -46,7 +46,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task LogoutApi_WithUnauthorized_ReturnsStatus401()
         {
             //Arrange
-            await _accountSeedDatabaseMemory.SeedAccountDatabase("testseeddatabase1@test.com");
+            await _accountSeedDatabaseMemory.SeedAccountDatabase("testseeddatabase1@test.com","44772233");
 
             var commandLogout = _accountDataBuilder.WithId(_accountSeedDatabaseMemory.Account.Id.ToString()).LogoutCommandBuild();
 

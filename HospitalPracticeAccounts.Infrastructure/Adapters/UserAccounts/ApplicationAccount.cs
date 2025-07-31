@@ -8,6 +8,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
     public class ApplicationAccount:IdentityUser
     {
         public string FullName { get; private set; } = default!;
+        public string Document { get; private set; } = default!;
         public string Address { get; private set; } = default!;
         public int Age { get; private set; }
 
@@ -16,6 +17,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
             return new ApplicationAccount
             {
                 FullName = account.FullName.Value,
+                Document = account.Document.Value,
                 Email = account.Email.Value,
                 PhoneNumber = account.PhoneNumber.Value,
                 Address = account.Address.Value,
@@ -29,6 +31,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
             {
                 Id = Guid.Parse(accountIdentity.Id),
                 FullName = new FullName(accountIdentity.FullName),
+                Document = new Document(accountIdentity.Document),
                 Email = new Email(accountIdentity.Email!),
                 PhoneNumber = new PhoneNumber(accountIdentity.PhoneNumber!),
                 Address = new Address(accountIdentity.Address),

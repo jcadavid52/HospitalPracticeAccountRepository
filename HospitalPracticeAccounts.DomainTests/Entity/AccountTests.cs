@@ -16,6 +16,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         {
             //Arrange
             var fullName = "Nombre válido";
+            var document = "14589633";
             var email = "email@test.com";
             var phoneNumber = "3001234567";
             var address = "Dirección válida";
@@ -24,6 +25,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
 
             var account = _accountDataBuilder
                             .WithFullName(fullName)
+                            .WithDocument(document)
                             .WithEmail(email)
                             .WithPhoneNumber(phoneNumber)
                             .WithAddress(address)
@@ -34,6 +36,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             //Act & Assert
 
             Assert.Equal(account.FullName.Value,fullName);
+            Assert.Equal(account.Document.Value,document);
             Assert.Equal(account.Email.Value,email);
             Assert.Equal(account.PhoneNumber.Value,phoneNumber);
             Assert.Equal(account.Address.Value,address);
@@ -43,6 +46,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
 
         [Theory]
         [InlineData("FullName")]
+        [InlineData("Document")]
         [InlineData("Email")]
         [InlineData("PhoneNumber")]
         [InlineData("Address")]
@@ -54,6 +58,9 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             {
                 case "FullName":
                     _accountDataBuilder.WithFullName("");
+                    break;
+                case "Document":
+                    _accountDataBuilder.WithDocument("");
                     break;
                 case "Email":
                     _accountDataBuilder.WithEmail("");
@@ -84,6 +91,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
 
         [Theory]
         [InlineData("FullName", (int)AccountPropertiesConfig.FullNameMinLength, (int)AccountPropertiesConfig.FullNameMaxLength)]
+        [InlineData("Document", (int)AccountPropertiesConfig.DocumentMinLength, (int)AccountPropertiesConfig.DocumentMaxLength)]
         [InlineData("Email", (int)AccountPropertiesConfig.EmailMinLength, (int)AccountPropertiesConfig.EmailMaxLength)]
         [InlineData("PhoneNumber", (int)AccountPropertiesConfig.PhoneNumberMinLength, (int)AccountPropertiesConfig.PhoneNumberMaxLength)]
         [InlineData("Address", (int)AccountPropertiesConfig.AddressMinLength, (int)AccountPropertiesConfig.AddressMaxLength)]
@@ -99,6 +107,10 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                 case "FullName":
                     accountMinLengthBuild.WithFullName("C");
                     accountMaxLengthBuild.WithFullName("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+                    break;
+                case "Document":
+                    accountMinLengthBuild.WithDocument("123");
+                    accountMaxLengthBuild.WithDocument("1234567890123456");
                     break;
                 case "Email":
                     accountMinLengthBuild.WithEmail("emai");
@@ -137,6 +149,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
 
         [Theory]
         [InlineData("Password", "contraseña inválida")]
+        [InlineData("Document", "documento inválido")]
         [InlineData("Email", "correo inválido")]
         [InlineData("PhoneNumber", "teléfono inválido")]
         public void CreateAccount_WithInvalidProperty_ReturnsInvalidPropertyMessage(string invalidPropertie, string expectedMessage)
@@ -146,6 +159,9 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             {
                 case "Email":
                     _accountDataBuilder.WithEmail("correoinvalido.com");
+                    break;
+                case "Document":
+                    _accountDataBuilder.WithDocument("1256587h");
                     break;
                 case "PhoneNumber":
                     _accountDataBuilder.WithPhoneNumber("3127u189x");

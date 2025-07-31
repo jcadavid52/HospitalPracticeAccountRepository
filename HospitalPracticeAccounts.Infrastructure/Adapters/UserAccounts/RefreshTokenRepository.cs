@@ -8,7 +8,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
     [Repository]
     public class RefreshTokenRepository(IGenericRepository<RefreshToken> genericRepository) : IRefreshTokenRepository
     {
-        public async Task<RefreshToken?> GetByTokenAsync(string token) => await genericRepository.GetByPropertyNameAsync("Token",token) ?? throw new NotFoundException("No se encontró entidad");
+        public async Task<RefreshToken?> GetByTokenAsync(string token) => await genericRepository.GetByPropertyNameAsync("Token", token);
 
         public async Task<IEnumerable<RefreshToken>> GetActiveByUserIdAsync(string accountUserId) => await genericRepository.GetAllAsync(filter: refreshToken => refreshToken.AccountUserId == accountUserId && refreshToken.ExpiresAt > DateTime.UtcNow && !refreshToken.IsRevoked);
 

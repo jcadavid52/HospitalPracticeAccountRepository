@@ -11,7 +11,6 @@ namespace HospitalPracticeAccounts.Infrastructure.Extensions
     {
         public static IServiceCollection AddDomainServices(this IServiceCollection services)
         {
-            services.AddTransient(typeof(IIdentityUserRepository), typeof(IdentityUserRepository));
             services.AddTransient(typeof(IJwtProvider), typeof(JwtProvider));
             services.AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddTransient(typeof(IUnitOfWork), typeof(UnitOfWork));

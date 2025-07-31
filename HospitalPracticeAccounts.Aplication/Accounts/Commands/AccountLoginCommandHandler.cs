@@ -11,7 +11,7 @@ namespace HospitalPracticeAccounts.Aplication.Accounts.Commands
         {
             var account = await accountLoginService.ExecuteAsync(request.User,request.Password);
             var token = jwtProvider.GenerateToken(account);
-            var accountDto = new AccountDto(account.Id, account.FullName.Value, account.Email.Value, account.PhoneNumber.Value, account.Address.Value, account.Age.Value);
+            var accountDto = new AccountDto(account.Id, account.FullName.Value,account.Document.Value, account.Email.Value, account.PhoneNumber.Value, account.Address.Value, account.Age.Value);
 
             var refreshToken = await refreshTokenGenerateService.ExecuteAsync(account.Id.ToString());
 
