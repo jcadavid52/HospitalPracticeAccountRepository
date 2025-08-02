@@ -1,39 +1,71 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
 using HospitalPracticeAccounts.Domain.Entities;
-using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
-using HospitalPracticeAccounts.Infrastructure.Ports;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 
 namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 {
     [Repository]
-    public class AccountRepository(IIdentityUserRepository identityUserRepository) : IAccountRepository
+    public class AccountRepository(UserManager<ApplicationAccount> userManager) : IAccountRepository
     {
-      public async Task<Account> LoginAsync(string username, string password)
+        public async Task<Account?> GetByIdAsync(string id)
         {
-            var accountIdentity = await identityUserRepository.GetByEmailAsync(username) ?? throw new NoAuthenticateException("Clave o usuario inválido");
-            var access = await identityUserRepository.LoginAsync(accountIdentity, password);
+            var accountIdentity = await userManager.FindByIdAsync(id);
 
-            if(!access)
-                throw new NoAuthenticateException("Clave o usuario inválido");
+            if (accountIdentity is null) return null;
 
-            var account = ApplicationAccount.FromAccountIdentity(accountIdentity,password);
+            var account = ApplicationAccount.FromAccountIdentityToAccount(accountIdentity);
 
             return account;
         }
 
-        public async Task<Account> AddAsync(Account account)
+        public async Task<Account?> GetByUsernameAsync(string userName)
         {
-            var applicationAccount = ApplicationAccount.FromDomain(account);
-            var resultRegister = await identityUserRepository.AddAsync(applicationAccount,account.Password);
+            var accountIdentity = await userManager.FindByEmailAsync(userName);
 
-            if (!resultRegister.Succeeded)
-            {
-                var errors = resultRegister.Errors.Select(error => new AccountErrorDto(error.Code, error.Description));
-                throw new AccountRegisterException("No se pudo hacer el registro",errors);
-            }
+            if (accountIdentity is null) return null;
 
-            account.Id = Guid.Parse(applicationAccount.Id);
+            var account = ApplicationAccount.FromAccountIdentityToAccount(accountIdentity);
+
+            return account;
+        }
+
+        public async Task<string?> GetDocumentAsync(string document)
+        {
+            var documentResult = await userManager.Users
+                                       .Where(userAccount => userAccount.Document == document)
+                                       .Select(userAccount => userAccount.Document)
+                                       .FirstOrDefaultAsync();
+
+            return documentResult ?? null;
+        }
+
+        public async Task<CreateAccountResponseDto> CreateAsync(Account account)
+        {
+            var applicationAccount = ApplicationAccount.FromDomainToAccountIdentity(account);
+            var identityResult = await userManager.CreateAsync(applicationAccount,account.Password.Value);
+
+            if(identityResult.Succeeded)
+                account.Id = Guid.Parse(applicationAccount.Id);
+
+            return identityResult.Succeeded
+                ? CreateAccountResponseDto.Success()
+                : CreateAccountResponseDto.Failure(identityResult.Errors.Select(error => new AccountErrorDto(error.Code, error.Description)));
+        }
+
+        public async Task<Account?> LoginAsync(string userName, string password)
+        {
+            var applicationAccount = await userManager.FindByEmailAsync(userName);
+
+            if(applicationAccount == null) return null;
+
+            var passwordChecked = await userManager.CheckPasswordAsync(applicationAccount, password);
+
+            if (!passwordChecked) return null;
+
+            var account = ApplicationAccount.FromAccountIdentityToAccount(applicationAccount);
 
             return account;
         }

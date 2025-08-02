@@ -5,7 +5,7 @@ namespace HospitalPracticeAccounts.Domain.Exceptions
 {
     public class AccountRegisterException:Exception
     {
-        public IEnumerable<AccountErrorDto> Errors { get; } = new List<AccountErrorDto>();
+        public IEnumerable<AccountErrorDto> Errors { get; } = [];
 
         [ExcludeFromCodeCoverage]
         public AccountRegisterException()

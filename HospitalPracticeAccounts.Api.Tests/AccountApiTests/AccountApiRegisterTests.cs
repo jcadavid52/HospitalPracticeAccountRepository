@@ -1,5 +1,4 @@
 ﻿using HospitalPracticeAccounts.Domain.Dtos;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -20,10 +19,12 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task RegisterAccountInDatabase_WithValidData_ReturnsRegisteredAccountDtoWithStatus201()
         {
             //Arrange
-            var command = _accountDataBuilder.RegisterCommandBuild();
+            var command = _accountDataBuilder
+                           .WithDocument("888885525")
+                           .RegisterCommandBuild();
 
             //Act
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
             var accountDto = await response.Content.ReadFromJsonAsync<AccountDto>();
 
             //Assert
@@ -35,19 +36,28 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(command.Age, accountDto.Age);
             Assert.Equal(command.Address, accountDto.Address);
         }
+
         [Fact]
         public async Task RegisterAccountInDatabase_WithExistAccount_ReturnsMessageErrorWithStatus409()
         {
             //Arrange
             var emailTest = "correotest@testing.com";
-            var command = _accountDataBuilder.WithEmail(emailTest).RegisterCommandBuild();
+            var documentTest = "103764677";
+            var command = _accountDataBuilder
+                          .WithEmail(emailTest)
+                          .WithDocument(documentTest)
+                          .RegisterCommandBuild();
             var messageResponseExpected = "No se pudo hacer el registro";
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
 
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", command);
+            command = _accountDataBuilder
+                        .WithDocument("78789632")
+                        .RegisterCommandBuild();
+
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
             var errors = json.RootElement.GetProperty("errors");
@@ -57,6 +67,28 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
             Assert.Equal(messageResponseExpected, messageResponse);
             Assert.Equal(errorDescriptionExpected, errorDescription);
+        }
+
+        [Fact]
+        public async Task RegisterAccountInDatabase_WithMessagePasswordNoMatch_ReturnsStatus400()
+        {
+            //Arrange
+            var expectedMessage = "Las contraseñas no coinciden";
+
+            var command = _accountDataBuilder
+                           .WithPassword("Colombia2025*")
+                           .WithConfirmPassword("Colombia2025")
+                           .RegisterCommandBuild();
+
+            //Act
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            var messageResponse = json.RootElement.GetProperty("message").GetString();
+
+            //Assert
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Equal(expectedMessage, messageResponse);
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using HospitalPracticeAccounts.Domain.Entities;
+﻿using HospitalPracticeAccounts.Domain.Dtos;
+using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Domain.ValueObjects;
 using Microsoft.AspNetCore.Identity;
 
 namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
@@ -6,35 +8,35 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
     public class ApplicationAccount:IdentityUser
     {
         public string FullName { get; private set; } = default!;
+        public string Document { get; private set; } = default!;
         public string Address { get; private set; } = default!;
         public int Age { get; private set; }
 
-        public static ApplicationAccount FromDomain(Account account)
+        public static ApplicationAccount FromDomainToAccountIdentity(Account account)
         {
-
             return new ApplicationAccount
             {
-                FullName = account.FullName,
-                Email = account.Email,
-                PhoneNumber = account.PhoneNumber,
-                Address = account.Address,
-                Age = account.Age,
-                UserName = account.Email
+                FullName = account.FullName.Value,
+                Document = account.Document.Value,
+                Email = account.Email.Value,
+                PhoneNumber = account.PhoneNumber.Value,
+                Address = account.Address.Value,
+                Age = account.Age.Value,
+                UserName = account.Email.Value
             };
         }
-        public static Account FromAccountIdentity(ApplicationAccount account,string password)
+        public static Account FromAccountIdentityToAccount(ApplicationAccount accountIdentity,string? password = null)
         {
-
             return new Account
             {
-                Id = Guid.Parse(account.Id),
-                FullName = account.FullName,
-                Email = account.Email!,
-                PhoneNumber = account.PhoneNumber!,
-                Address = account.Address,
-                Age = account.Age,
-                Password = password,
-                ConfirmPassword = password
+                Id = Guid.Parse(accountIdentity.Id),
+                FullName = new FullName(accountIdentity.FullName),
+                Document = new Document(accountIdentity.Document),
+                Email = new Email(accountIdentity.Email!),
+                PhoneNumber = new PhoneNumber(accountIdentity.PhoneNumber!),
+                Address = new Address(accountIdentity.Address),
+                Age = new Age(accountIdentity.Age),
+                Password = new Password(password ?? accountIdentity.PasswordHash!),
             };
         }
     }

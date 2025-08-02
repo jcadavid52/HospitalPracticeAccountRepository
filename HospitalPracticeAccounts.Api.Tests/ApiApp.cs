@@ -3,14 +3,16 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
+using System.Net.Http.Headers;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
     public class ApiApp<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
     {
         private const string _accountApiPath = "/api/Account";
+
         public static string AccountApiPath { get; } = _accountApiPath;
+
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.ConfigureServices(services =>
@@ -31,6 +33,11 @@ namespace HospitalPracticeAccounts.Api.Tests
                 var db = scope.ServiceProvider.GetRequiredService<DataContext>();
                 db.Database.EnsureCreated();
             });
+        }
+
+        public static void GenerateAutorization(HttpClient client, string token)
+        {
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",token);
         }
     }
 }

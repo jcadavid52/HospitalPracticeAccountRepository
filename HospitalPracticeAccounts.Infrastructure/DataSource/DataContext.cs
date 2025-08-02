@@ -1,4 +1,5 @@
-﻿using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
+﻿using HospitalPracticeAccounts.Domain.Entities;
+using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ namespace HospitalPracticeAccounts.Infrastructure.DataSource
     {
         public DataContext(DbContextOptions options) : base(options) {}
         public DbSet<ApplicationAccount> AccountUsers { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -47,6 +49,8 @@ namespace HospitalPracticeAccounts.Infrastructure.DataSource
             {
                 entity.ToTable("AccountUserTokens");
             });
+
+            builder.ApplyConfigurationsFromAssembly(typeof(DataContext).Assembly);
         }
     }
 }

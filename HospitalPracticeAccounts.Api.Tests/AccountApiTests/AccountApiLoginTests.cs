@@ -22,9 +22,11 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             //Arrange
             var userName = "correotest1@testing.com";
             var password = "Colombia2025*";
+            var document = "45869653125";
 
             var commandRegister = _accountDataBuilder
                        .WithEmail(userName)
+                       .WithDocument(document)
                        .WithPassword(password)
                        .RegisterCommandBuild();
 
@@ -34,8 +36,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                 .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             var loginResponseDto = await response.Content.ReadFromJsonAsync<LoginResponseDto>();
 
             //Assert
@@ -44,6 +46,7 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal(commandLogin.User, loginResponseDto.Account.Email);
             Assert.False(string.IsNullOrEmpty(loginResponseDto.Token));
+            Assert.False(string.IsNullOrEmpty(loginResponseDto.RefreshToken));
         }
 
         [Fact]
@@ -65,8 +68,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 
@@ -92,8 +95,8 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Register", commandRegister);
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/Login", commandLogin);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 

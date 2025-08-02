@@ -14,46 +14,53 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [Fact]
         public void CreateAccount_ValidData_ReturnsValidObject()
         {
+            //Arrange
             var fullName = "Nombre válido";
+            var document = "14589633";
             var email = "email@test.com";
             var phoneNumber = "3001234567";
             var address = "Dirección válida";
             var age = 30;
             var password = "Colombia123*";
-            var confirmPassword = "Colombia123*";
 
             var account = _accountDataBuilder
                             .WithFullName(fullName)
+                            .WithDocument(document)
                             .WithEmail(email)
                             .WithPhoneNumber(phoneNumber)
                             .WithAddress(address)
                             .WithAge(age)
                             .WithPassword(password)
-                            .WithConfirmPassword(confirmPassword)
                             .Build();
 
-            Assert.Equal(account.FullName,fullName);
-            Assert.Equal(account.Email,email);
-            Assert.Equal(account.PhoneNumber,phoneNumber);
-            Assert.Equal(account.Address,address);
-            Assert.Equal(account.Age,age);
-            Assert.Equal(account.Password,password);
-            Assert.Equal(account.ConfirmPassword,confirmPassword);
+            //Act & Assert
+
+            Assert.Equal(account.FullName.Value,fullName);
+            Assert.Equal(account.Document.Value,document);
+            Assert.Equal(account.Email.Value,email);
+            Assert.Equal(account.PhoneNumber.Value,phoneNumber);
+            Assert.Equal(account.Address.Value,address);
+            Assert.Equal(account.Age.Value,age);
+            Assert.Equal(account.Password.Value,password);
         }
 
         [Theory]
         [InlineData("FullName")]
+        [InlineData("Document")]
         [InlineData("Email")]
         [InlineData("PhoneNumber")]
         [InlineData("Address")]
         [InlineData("Password")]
-        [InlineData("ConfirmPassword")]
         public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
+            // Arrange
             switch (invalidPropertie)
             {
                 case "FullName":
                     _accountDataBuilder.WithFullName("");
+                    break;
+                case "Document":
+                    _accountDataBuilder.WithDocument("");
                     break;
                 case "Email":
                     _accountDataBuilder.WithEmail("");
@@ -67,10 +74,9 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                 case "Password":
                     _accountDataBuilder.WithPassword("");
                     break;
-                case "ConfirmPassword":
-                    _accountDataBuilder.WithConfirmPassword("");
-                    break;
             }
+
+            //Act
 
             var exception = Assert.Throws<PropertieRequiredException>(() =>
             {
@@ -78,17 +84,21 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             });
 
             var expectedMessage = $"La propiedad '{invalidPropertie}' es requerida";
+
+            // Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
 
         [Theory]
         [InlineData("FullName", (int)AccountPropertiesConfig.FullNameMinLength, (int)AccountPropertiesConfig.FullNameMaxLength)]
+        [InlineData("Document", (int)AccountPropertiesConfig.DocumentMinLength, (int)AccountPropertiesConfig.DocumentMaxLength)]
         [InlineData("Email", (int)AccountPropertiesConfig.EmailMinLength, (int)AccountPropertiesConfig.EmailMaxLength)]
         [InlineData("PhoneNumber", (int)AccountPropertiesConfig.PhoneNumberMinLength, (int)AccountPropertiesConfig.PhoneNumberMaxLength)]
         [InlineData("Address", (int)AccountPropertiesConfig.AddressMinLength, (int)AccountPropertiesConfig.AddressMaxLength)]
         [InlineData("Password", (int)AccountPropertiesConfig.PasswordMinLength, (int)AccountPropertiesConfig.PasswordMaxLength)]
         public void CreateAccount_WithMinAndMaxLengthProperty_ReturnsCharacterLengthValidationMessage(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
         {
+            // Arrange
             var accountMaxLengthBuild = new AccountDataBuilder();
             var accountMinLengthBuild = new AccountDataBuilder();
 
@@ -97,6 +107,10 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                 case "FullName":
                     accountMinLengthBuild.WithFullName("C");
                     accountMaxLengthBuild.WithFullName("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+                    break;
+                case "Document":
+                    accountMinLengthBuild.WithDocument("123");
+                    accountMaxLengthBuild.WithDocument("1234567890123456");
                     break;
                 case "Email":
                     accountMinLengthBuild.WithEmail("emai");
@@ -112,10 +126,11 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "Password":
                     accountMinLengthBuild.WithPassword("Pass12*");
-                    accountMaxLengthBuild.WithPassword("PasswordLargoParaTest2025*/");
+                    accountMaxLengthBuild.WithPassword("AQAAAAIAAYagAAAAEFH3xrbKU2KsU3lsxE9Pk6pQyYYTq4Uku2LXdEgiOmubJGuLiCoPWFMPhr9DenUSHw==AQAAAAIAAYagAAAAEFH3xrbKU2KsU3lsxE9Pk6pQyYYTq4Uku2LXdEgiOmubJGuLiCoPWFMPhr9DenUSHw==");
                     break;
             }
 
+            //Act
             var exceptionMinLength = Assert.Throws<PropertieLengthException>(() =>
             {
                 accountMinLengthBuild.Build();
@@ -126,20 +141,27 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             });
 
             var expectedMessage = $"La propiedad '{invalidPropertie}' debe tener entre {MinimumLengthPropertie} y {MaximumLengthPropertie} caracteres";
+
+            // Assert
             Assert.Equal(expectedMessage, exceptionMinLength.Message);
             Assert.Equal(expectedMessage, exceptionMaxLength.Message);
         }
 
         [Theory]
         [InlineData("Password", "contraseña inválida")]
+        [InlineData("Document", "documento inválido")]
         [InlineData("Email", "correo inválido")]
         [InlineData("PhoneNumber", "teléfono inválido")]
         public void CreateAccount_WithInvalidProperty_ReturnsInvalidPropertyMessage(string invalidPropertie, string expectedMessage)
         {
+            //Arrange
             switch (invalidPropertie)
             {
                 case "Email":
                     _accountDataBuilder.WithEmail("correoinvalido.com");
+                    break;
+                case "Document":
+                    _accountDataBuilder.WithDocument("1256587h");
                     break;
                 case "PhoneNumber":
                     _accountDataBuilder.WithPhoneNumber("3127u189x");
@@ -149,11 +171,13 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
             }
 
+            //Act
             var exception = Assert.Throws<RegularExpressionsException>(() =>
             {
                 _accountDataBuilder.Build();
             });
 
+            //Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
 
@@ -162,24 +186,15 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData(120)]
         public void CreateAccount_WithAgeOutsideValidRange_ReturnsValidAgeRangeMessage(int invalidAge)
         {
+            //Arrange & Act
             var exception = Assert.Throws<PropertieLengthException>(() =>
             {
                 _accountDataBuilder.WithAge(invalidAge).Build();
             });
 
             var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
-            Assert.Equal(expectedMessage, exception.Message);
-        }
 
-        [Fact]
-        public void CreateAccount_WithMismatchedPasswords_ReturnsPasswordsDoNotMatchMessage()
-        {
-            var exception = Assert.Throws<ConfirmPasswordException>(() =>
-            {
-                _accountDataBuilder.WithConfirmPassword("Colombia123").Build();
-            });
-
-            var expectedMessage = "Las contraseñas no coinciden";
+            //Assert
             Assert.Equal(expectedMessage, exception.Message);
         }
     }

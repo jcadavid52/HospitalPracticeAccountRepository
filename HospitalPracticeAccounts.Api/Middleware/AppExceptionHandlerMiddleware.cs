@@ -11,11 +11,13 @@ namespace HospitalPracticeAccounts.Api.Middleware
         private static readonly Dictionary<Type, HttpStatusCode> StatusCodes = new()
         {
             { typeof(AccountRegisterException), HttpStatusCode.Conflict },
+            { typeof(ExistenceDocumentException), HttpStatusCode.Conflict },
             { typeof(ConfirmPasswordException), HttpStatusCode.BadRequest },
             { typeof(PropertieLengthException), HttpStatusCode.BadRequest },
             { typeof(PropertieRequiredException), HttpStatusCode.BadRequest },
             { typeof(RegularExpressionsException), HttpStatusCode.BadRequest },
-            { typeof(NoAuthenticateException), HttpStatusCode.Unauthorized },
+            { typeof(NoAuthorizeException), HttpStatusCode.Unauthorized },
+            { typeof(NotFoundException), HttpStatusCode.NotFound },
         };
 
         public AppExceptionHandlerMiddleware(RequestDelegate next, ILogger<AppExceptionHandlerMiddleware> logger)

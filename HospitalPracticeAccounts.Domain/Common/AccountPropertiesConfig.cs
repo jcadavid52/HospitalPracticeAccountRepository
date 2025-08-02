@@ -8,11 +8,13 @@
         EmailMinLength = 5,
         PhoneNumberMaxLength = 10,
         PhoneNumberMinLength = 7,
+        DocumentMaxLength = 15,
+        DocumentMinLength = 4,
         AddressMaxLength = 80,
         AddressMinLength = 4,
         AgeMaximum = 110,
         AgeMinimum = 1,
         PasswordMinLength = 8,
-        PasswordMaxLength = 15
+        PasswordMaxLength = 150
     }
 }
