@@ -1,6 +1,6 @@
 ﻿using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Ports;
-using HospitalPracticeAccounts.Domain.ValueObjects;
+using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 using HospitalPracticeAccounts.Infrastructure.DataSource;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +15,8 @@ namespace HospitalPracticeAccounts.Api.Tests
             Id = Guid.NewGuid(),
             FullName = new FullName("defaultaccounttest"),
             Document = new Document("6005254485"),
+            DocumentType = DocumentType.Cedula,
+            Birthdate = new BirthDate(new DateOnly(1993, 1, 1)),
             PhoneNumber = new PhoneNumber("3125856565"),
             Email = new Email("defaultaccounttest@test.com"),
             Address = new Address("calle test 20"),

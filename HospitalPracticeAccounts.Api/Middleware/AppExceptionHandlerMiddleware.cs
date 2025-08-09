@@ -18,6 +18,10 @@ namespace HospitalPracticeAccounts.Api.Middleware
             { typeof(RegularExpressionsException), HttpStatusCode.BadRequest },
             { typeof(NoAuthorizeException), HttpStatusCode.Unauthorized },
             { typeof(NotFoundException), HttpStatusCode.NotFound },
+            { typeof(RoleException), HttpStatusCode.InternalServerError },
+            { typeof(ConcurrencyException), HttpStatusCode.InternalServerError },
+            { typeof(AgeByDocumentTypeException), HttpStatusCode.BadRequest },
+            { typeof(DocumentTypeException), HttpStatusCode.BadRequest },
         };
 
         public AppExceptionHandlerMiddleware(RequestDelegate next, ILogger<AppExceptionHandlerMiddleware> logger)
@@ -44,6 +48,13 @@ namespace HospitalPracticeAccounts.Api.Middleware
                         message = accountEx.Message,
                         errors = accountEx.Errors 
                     };
+                } else if (ex is RoleException roleEx)
+                {
+                    response = new
+                    {
+                        message = roleEx.Message,
+                        errors = roleEx.Errors
+                    };
                 }
                 else
                 {
@@ -60,7 +71,7 @@ namespace HospitalPracticeAccounts.Api.Middleware
             }
         }
 
-        private int GetStatusCodeForException(Exception ex)
+        private static int GetStatusCodeForException(Exception ex)
         {
             return StatusCodes.TryGetValue(ex.GetType(), out var statusCode)
                 ? (int)statusCode

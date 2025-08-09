@@ -10,14 +10,19 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters
 {
     public class JwtProvider(IConfiguration config) : IJwtProvider
     {
-        public string GenerateToken(Account account)
+        public string GenerateToken(Account account, IEnumerable<string> roles)
         {
-            var claims = new[]
+            var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()),
-                new Claim(ClaimTypes.Email, account.Email.Value),
-                new Claim(ClaimTypes.Name, account.FullName.Value),
+                new(ClaimTypes.NameIdentifier, account.Id.ToString()),
+                new(ClaimTypes.Email, account.Email.Value),
+                new(ClaimTypes.Name, account.FullName.Value),
             };
+
+            foreach (var role in roles)
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["ApiSettings:SecretKey"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

@@ -1,5 +1,5 @@
 ﻿using HospitalPracticeAccounts.Domain.Entities;
-using HospitalPracticeAccounts.Domain.ValueObjects;
+using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 
 namespace HospitalPracticeAccounts.DomainTests
 {
@@ -7,7 +7,9 @@ namespace HospitalPracticeAccounts.DomainTests
     {
         private string _fullName = "Name Test";
         private string _document = "14565869";
+        private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
+        private DateOnly _birthDate = new(1993, 1, 1);
         private string _phoneNumber = "3129980909";
         private string _address = "calle 20 valida";
         private int _age = 30;
@@ -24,6 +26,12 @@ namespace HospitalPracticeAccounts.DomainTests
             return this;
         }
 
+        public AccountDataBuilder WithDocumentType(string documentType)
+        {
+            _documentType = documentType;
+            return this;
+        }
+
         public AccountDataBuilder WithPhoneNumber(string phoneNumber)
         {
             _phoneNumber = phoneNumber;
@@ -33,6 +41,12 @@ namespace HospitalPracticeAccounts.DomainTests
         public AccountDataBuilder WithAddress(string address)
         {
             _address = address;
+            return this;
+        }
+
+        public AccountDataBuilder WithBirthDate(DateOnly birthDate)
+        {
+            _birthDate = birthDate;
             return this;
         }
 
@@ -61,36 +75,14 @@ namespace HospitalPracticeAccounts.DomainTests
                 Id = Guid.NewGuid(),
                 FullName = new FullName(_fullName),
                 Document = new Document(_document),
+                DocumentType = DocumentType.From(_documentType),
                 Email = new Email(_email),
+                Birthdate = new BirthDate(_birthDate),
                 PhoneNumber = new PhoneNumber(_phoneNumber),
                 Address = new Address(_address),
-                Age = new Age(_age),
+                Age = new Age(new BirthDate(_birthDate).GetAge()),
                 Password = new Password(_password),
             };
-        }
-
-        public IEnumerable<Account>  Build(int? count = 10)
-        {
-            var accounts = new List<Account>();
-
-            for (int i = 0; i < count; i++)
-            {
-                var account = new Account
-                {
-                    Id = Guid.NewGuid(),
-                    FullName = new FullName($"testdata{i}" + _fullName),
-                    Document = new Document($"{i+1}" + _document),
-                    Email = new Email($"testdata{i}" + _email),
-                    PhoneNumber = new PhoneNumber(_phoneNumber),
-                    Address = new Address($"testdata{i}" + _address),
-                    Age = new Age(_age + 20 + i),
-                    Password = new Password($"testdata{i}" + _password)
-                };
-
-                accounts.Add(account);
-            }
-
-            return accounts;
         }
     }
 }

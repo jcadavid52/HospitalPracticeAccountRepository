@@ -11,6 +11,7 @@ namespace HospitalPracticeAccounts.Infrastructure.DataSource
         public DataContext(DbContextOptions options) : base(options) {}
         public DbSet<ApplicationAccount> AccountUsers { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

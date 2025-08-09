@@ -11,32 +11,30 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         private readonly HttpClient _client;
         private readonly RefreshTokenDataBuilder _refreshTokenDataBuilder;
         private readonly AccountDataBuilder _accountDataBuilder;
+        private readonly AccountSeedDatabaseMemory _accountSeedDatabaseMemory;
 
         public AccountApiRefreshTokenTests(ApiApp<Program> apiApp)
         {
             _client = apiApp.CreateClient();
             _refreshTokenDataBuilder = new RefreshTokenDataBuilder();
             _accountDataBuilder = new AccountDataBuilder();
+            _accountSeedDatabaseMemory = new AccountSeedDatabaseMemory();
         }
 
         [Fact]
         public async Task RefreshToken_WithStatus200_ReturnsObjectRefreshTokenDto()
         {
             //Arrange
+            var account = _accountDataBuilder.Build();
             var emailTest = "correotestrefreshtoken1@testing.com";
-
-            var accountRegisterCommand = _accountDataBuilder
-                .WithEmail(emailTest)
-                .WithDocument("103768585")
-                .RegisterCommandBuild();
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(emailTest,"11145586");
 
             var accountLoginCommand = _accountDataBuilder
-                .WithEmail(accountRegisterCommand.Email)
-                .WithPassword(accountRegisterCommand.Password)
+                .WithEmail(emailTest)
+                .WithPassword(account.Password.Value)
                 .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", accountRegisterCommand);
 
             var responseLoginApi = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", accountLoginCommand);
 

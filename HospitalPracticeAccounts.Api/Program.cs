@@ -1,5 +1,5 @@
-using FluentValidation;
 using HospitalPracticeAccounts.Api.Middleware;
+using HospitalPracticeAccounts.Aplication;
 using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
 using HospitalPracticeAccounts.Infrastructure.DataSource;
 using HospitalPracticeAccounts.Infrastructure.Extensions;
@@ -8,16 +8,15 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using System.Reflection;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
-builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddDbContext<DataContext>(options => options.UseSqlServer(configuration.GetConnectionString("db")));
 builder.Services.AddIdentity<ApplicationAccount, IdentityRole>().AddEntityFrameworkStores<DataContext>().AddDefaultTokenProviders();
 builder.Services.AddControllers();
+
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -53,7 +52,6 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddFluentValidationAutoValidation();
 
 builder.Services.AddMediatR(cfg =>
 {
@@ -61,6 +59,7 @@ builder.Services.AddMediatR(cfg =>
 });
 
 builder.Services.AddDomainServices();
+builder.Services.AddApplication();
 
 builder.Services.AddAuthentication(auth =>
 {

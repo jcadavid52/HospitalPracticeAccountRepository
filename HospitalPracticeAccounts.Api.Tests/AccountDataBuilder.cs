@@ -1,6 +1,8 @@
-﻿using HospitalPracticeAccounts.Aplication.Accounts.Commands;
+﻿using HospitalPracticeAccounts.Aplication.UseCases.Accounts.Login;
+using HospitalPracticeAccounts.Aplication.UseCases.Accounts.Logout;
+using HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register;
 using HospitalPracticeAccounts.Domain.Entities;
-using HospitalPracticeAccounts.Domain.ValueObjects;
+using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {
@@ -9,7 +11,9 @@ namespace HospitalPracticeAccounts.Api.Tests
         private Guid _id = Guid.NewGuid();
         private string _fullName = "Name Test";
         private string _document = "144852554";
+        private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
+        private DateOnly _birthDate = new DateOnly(1993, 1, 1);
         private string _phoneNumber = "3129980909";
         private string _address = "calle 20 valida";
         private int _age = 30;
@@ -70,19 +74,19 @@ namespace HospitalPracticeAccounts.Api.Tests
             return this;
         }
 
-        public AccountRegisterCommand RegisterCommandBuild()
+        public RegisterCommand RegisterCommandBuild()
         {
-            return new AccountRegisterCommand(_fullName,_email,_phoneNumber,_document,_address,_age,_password,_confirmPassword);
+            return new RegisterCommand(_fullName,_email,_phoneNumber,_document,_documentType,_birthDate,_address,_password,_confirmPassword);
         }
 
-        public AccountLoginCommand LoginCommandBuild()
+        public LoginCommand LoginCommandBuild()
         {
-            return new AccountLoginCommand(_email, _password);
+            return new LoginCommand(_email, _password);
         }
 
-        public AccountLogoutCommand LogoutCommandBuild()
+        public LogoutCommand LogoutCommandBuild()
         {
-            return new AccountLogoutCommand(_id.ToString());
+            return new LogoutCommand(_id.ToString());
         }
 
         public Account Build()
@@ -92,7 +96,9 @@ namespace HospitalPracticeAccounts.Api.Tests
                 Id = _id,
                 FullName = new FullName(_fullName),
                 Document = new Document(_document),
+                DocumentType = DocumentType.From(_documentType),
                 Email = new Email(_email),
+                Birthdate = new BirthDate(_birthDate),
                 PhoneNumber = new PhoneNumber(_phoneNumber),
                 Address = new Address(_address),
                 Age = new Age(_age),

@@ -1,9 +1,6 @@
 ﻿namespace HospitalPracticeAccounts.Domain.Exceptions
 {
-    public class ExistenceDocumentException: Exception
+    public sealed class ExistenceDocumentException(string message) : Exception(message)
     {
-        public ExistenceDocumentException(string message) : base(message)
-        {
-        }
     }
 }

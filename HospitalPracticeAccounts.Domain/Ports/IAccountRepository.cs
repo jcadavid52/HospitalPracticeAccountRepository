@@ -11,8 +11,16 @@ namespace HospitalPracticeAccounts.Domain.Ports
 
         Task<string?> GetDocumentAsync(string document);
 
-        Task<CreateAccountResponseDto> CreateAsync(Account account);
+        Task<bool> RoleExistsAsync(string roleName);
+
+        IEnumerable<string> GetRolesByUserAsync(string accountId);
+
+        Task<IdentityResultDto> CreateAsync(Account account);
 
         Task<Account?> LoginAsync(string userName, string password);
+
+        Task<IdentityResultDto> AssignRoleAsync(string accountId, string roleName);
+
+        Task<IdentityResultDto> CreateRoleAsync(string roleName);
     }
 }
