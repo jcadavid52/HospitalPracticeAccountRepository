@@ -36,6 +36,7 @@ steps:
     arguments: >
       --configuration $(buildConfiguration)
       --collect:"XPlat Code Coverage"
+      --settings $(Build.SourcesDirectory)/coverlet.runsettings
     publishTestResults: true
 
 - task: PublishTestResults@2
