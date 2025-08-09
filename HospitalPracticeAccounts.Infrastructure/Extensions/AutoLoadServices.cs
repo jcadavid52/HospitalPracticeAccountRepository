@@ -1,8 +1,6 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
 using HospitalPracticeAccounts.Domain.Ports;
 using HospitalPracticeAccounts.Infrastructure.Adapters;
-using HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts;
-using HospitalPracticeAccounts.Infrastructure.Ports;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HospitalPracticeAccounts.Infrastructure.Extensions
@@ -38,8 +36,10 @@ namespace HospitalPracticeAccounts.Infrastructure.Extensions
 
             foreach (var repository in _repositories)
             {
-                Type typeInterface = repository.GetInterfaces().Single();
-                services.AddTransient(typeInterface, repository);
+                foreach (var typeInterface in repository.GetInterfaces())
+                {
+                    services.AddTransient(typeInterface, repository);
+                }
             }
 
             return services;

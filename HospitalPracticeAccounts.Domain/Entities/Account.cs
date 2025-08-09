@@ -1,12 +1,13 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
-using HospitalPracticeAccounts.Domain.Exceptions;
-using HospitalPracticeAccounts.Domain.ValueObjects;
+using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 
 namespace HospitalPracticeAccounts.Domain.Entities
 {
     public class Account : DomainEntity
     {
         public required FullName FullName { get; init; }
+
+        public required DocumentType DocumentType { get; init; }
 
         public required Document Document { get; init; }
 
@@ -20,14 +21,8 @@ namespace HospitalPracticeAccounts.Domain.Entities
 
         public required Password Password { get; init; }
 
+        public required BirthDate Birthdate { get; init; }
+
         public bool IsActive { get; private set; } = true;
-
-        public void Deactivate() => IsActive = false;
-
-        public static void ValidateExistenceByDocument(string? document)
-        {
-            if (document != null)
-                throw new ExistenceDocumentException($"el documento '{document}' ya se encuentra registrado");
-        }
     }
 }

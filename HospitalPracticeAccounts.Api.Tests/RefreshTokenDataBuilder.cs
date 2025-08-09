@@ -1,4 +1,4 @@
-﻿using HospitalPracticeAccounts.Aplication.RefreshTokens.Commands;
+﻿using HospitalPracticeAccounts.Aplication.UseCases.Accounts.RefreshToken;
 
 namespace HospitalPracticeAccounts.Api.Tests
 {

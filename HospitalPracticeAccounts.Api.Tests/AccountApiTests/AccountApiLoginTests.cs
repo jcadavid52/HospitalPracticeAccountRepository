@@ -9,26 +9,25 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
     {
         private readonly HttpClient _client;
         private readonly AccountDataBuilder _accountDataBuilder;
+        private readonly AccountSeedDatabaseMemory _accountSeedDatabaseMemory;
 
         public AccountApiLoginTests(ApiApp<Program> apiApp)
         {
             _client = apiApp.CreateClient();
             _accountDataBuilder = new AccountDataBuilder();
+            _accountSeedDatabaseMemory = new AccountSeedDatabaseMemory();
         }
 
         [Fact]
         public async Task LoginToDatabase_WithValidData_ReturnsLoginResponseWithStatus200()
         {
             //Arrange
+            var account = _accountDataBuilder.Build();
             var userName = "correotest1@testing.com";
-            var password = "Colombia2025*";
+            var password = account.Password.Value;
             var document = "45869653125";
 
-            var commandRegister = _accountDataBuilder
-                       .WithEmail(userName)
-                       .WithDocument(document)
-                       .WithPassword(password)
-                       .RegisterCommandBuild();
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName,document);
 
             var commandLogin = _accountDataBuilder
                                 .WithEmail(userName)
@@ -36,7 +35,6 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                 .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             var loginResponseDto = await response.Content.ReadFromJsonAsync<LoginResponseDto>();
 
@@ -53,14 +51,10 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
         public async Task LoginToDatabase_IvalidUser_ReturnErrorStatus401()
         {
             //Arrange
+            var account = _accountDataBuilder.Build();
             var userName = "correonoexistente@testing.com";
-            var password = "Colombia2025*";
+            var password = account.Password.Value;
             var messageExpected = "Clave o usuario inválido";
-
-            var commandRegister = _accountDataBuilder
-                                 .WithEmail("correotest2@testing.com")
-                                 .WithPassword(password)
-                                 .RegisterCommandBuild();
 
             var commandLogin = _accountDataBuilder
                                .WithPassword(password)
@@ -68,26 +62,25 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 
             //Assert
             Assert.Equal(messageExpected, messageResponse);
-            Assert.Equal(HttpStatusCode.Unauthorized,response.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
+
         [Fact]
         public async Task LoginToDatabase_InvalidPassword_ReturnErrorStatus401()
         {
             //Arrange
+            var account = _accountDataBuilder.Build();
             var userName = "correotest3@testing.com";
             var password = "Colombia2025";
             var messageExpected = "Clave o usuario inválido";
 
-            var commandRegister = _accountDataBuilder
-                                 .WithEmail(userName)
-                                 .RegisterCommandBuild();
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName, "859774111");
 
             var commandLogin = _accountDataBuilder
                                .WithPassword(password)
@@ -95,14 +88,13 @@ namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
                                .LoginCommandBuild();
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", commandRegister);
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/login", commandLogin);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
 
             //Assert
             Assert.Equal(messageExpected, messageResponse);
-            Assert.Equal(HttpStatusCode.Unauthorized,response.StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
     }
 }

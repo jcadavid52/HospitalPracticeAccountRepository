@@ -11,8 +11,8 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace HospitalPracticeAccounts.Infrastructure.Migrations
 {
-    [DbContext(typeof(DataContext))]
     [ExcludeFromCodeCoverage]
+    [DbContext(typeof(DataContext))]
     partial class DataContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -275,11 +275,18 @@ namespace HospitalPracticeAccounts.Infrastructure.Migrations
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
+                    b.Property<DateOnly>("BirthDate")
+                        .HasColumnType("date");
+
                     b.Property<string>("Document")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("_DocumentType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

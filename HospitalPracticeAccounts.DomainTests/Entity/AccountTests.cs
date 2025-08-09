@@ -1,5 +1,6 @@
 ﻿using HospitalPracticeAccounts.Domain.Common;
 using HospitalPracticeAccounts.Domain.Exceptions;
+using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 
 namespace HospitalPracticeAccounts.DomainTests.Entity
 {
@@ -17,19 +18,22 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             //Arrange
             var fullName = "Nombre válido";
             var document = "14589633";
+            var documentType = "CC";
             var email = "email@test.com";
             var phoneNumber = "3001234567";
             var address = "Dirección válida";
             var age = 30;
             var password = "Colombia123*";
+            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-age));
 
             var account = _accountDataBuilder
                             .WithFullName(fullName)
                             .WithDocument(document)
+                            .WithDocumentType(documentType)
                             .WithEmail(email)
                             .WithPhoneNumber(phoneNumber)
                             .WithAddress(address)
-                            .WithAge(age)
+                            .WithBirthDate(birthDate)
                             .WithPassword(password)
                             .Build();
 
@@ -41,7 +45,9 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             Assert.Equal(account.PhoneNumber.Value,phoneNumber);
             Assert.Equal(account.Address.Value,address);
             Assert.Equal(account.Age.Value,age);
+            Assert.Equal(account.Birthdate.Value,birthDate);
             Assert.Equal(account.Password.Value,password);
+            Assert.Equal(account.DocumentType.Value,documentType);
         }
 
         [Theory]
@@ -181,15 +187,33 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             Assert.Equal(expectedMessage, exception.Message);
         }
 
-        [Theory]
-        [InlineData(0)]
-        [InlineData(120)]
-        public void CreateAccount_WithAgeOutsideValidRange_ReturnsValidAgeRangeMessage(int invalidAge)
+        [Fact]
+        public void CreateAccount_WithAgeOutsideMinimal_ReturnsValidAgeRangeMessage()
         {
             //Arrange & Act
+            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow);
+
             var exception = Assert.Throws<PropertieLengthException>(() =>
             {
-                _accountDataBuilder.WithAge(invalidAge).Build();
+                _accountDataBuilder.WithBirthDate(birthDate).Build();
+            });
+
+            var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
+
+            //Assert
+            Assert.Equal(expectedMessage, exception.Message);
+        }
+
+        [Fact]
+        public void CreateAccount_WithAgeOutsideMaximumReturnsValidAgeRangeMessage()
+        {
+            //Arrange
+            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-(int)AccountPropertiesConfig.AgeMaximum - 1));
+
+            //Act
+            var exception = Assert.Throws<PropertieLengthException>(() =>
+            {
+                _accountDataBuilder.WithBirthDate(birthDate).Build();
             });
 
             var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
