@@ -29,20 +29,10 @@ steps:
     arguments: '--configuration $(buildConfiguration)'
 
 - task: DotNetCoreCLI@2
-  displayName: 'Domain Tests'
+  displayName: 'Testing'
   inputs:
     command: 'test'
-    projects: '**/*DomainTests.csproj'
-    arguments: >
-      --configuration $(buildConfiguration)
-      --collect:"XPlat Code Coverage"
-    publishTestResults: true
-
-- task: DotNetCoreCLI@2
-  displayName: 'Domain Tests'
-  inputs:
-    command: 'test'
-    projects: '**/*ApiTests.csproj'
+    projects: '**/*Tests.csproj'
     arguments: >
       --configuration $(buildConfiguration)
       --collect:"XPlat Code Coverage"
