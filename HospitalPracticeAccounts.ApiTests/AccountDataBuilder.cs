@@ -4,7 +4,7 @@ using HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register;
 using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 
-namespace HospitalPracticeAccounts.Api.Tests
+namespace HospitalPracticeAccounts.ApiTests
 {
     public class AccountDataBuilder
     {

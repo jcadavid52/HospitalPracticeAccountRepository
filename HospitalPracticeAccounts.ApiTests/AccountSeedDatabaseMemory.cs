@@ -4,7 +4,7 @@ using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 using HospitalPracticeAccounts.Infrastructure.DataSource;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace HospitalPracticeAccounts.Api.Tests
+namespace HospitalPracticeAccounts.ApiTests
 {
     public class AccountSeedDatabaseMemory:ApiApp<Program>
     {

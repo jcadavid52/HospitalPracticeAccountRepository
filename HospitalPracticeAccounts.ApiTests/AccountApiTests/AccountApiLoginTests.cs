@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-namespace HospitalPracticeAccounts.Api.Tests.AccountApiTests
+namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
 {
     public class AccountApiLoginTests: IClassFixture<ApiApp<Program>>
     {

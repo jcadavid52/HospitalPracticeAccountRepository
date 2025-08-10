@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net.Http.Headers;
 
-namespace HospitalPracticeAccounts.Api.Tests
+namespace HospitalPracticeAccounts.ApiTests
 {
     public class ApiApp<TProgram> : WebApplicationFactory<TProgram> where TProgram : class
     {

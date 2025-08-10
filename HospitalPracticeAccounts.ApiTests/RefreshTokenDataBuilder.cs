@@ -1,6 +1,6 @@
 ﻿using HospitalPracticeAccounts.Aplication.UseCases.Accounts.RefreshToken;
 
-namespace HospitalPracticeAccounts.Api.Tests
+namespace HospitalPracticeAccounts.ApiTests
 {
     public class RefreshTokenDataBuilder
     {
