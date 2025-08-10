@@ -37,6 +37,7 @@ steps:
       --configuration $(buildConfiguration)
       --collect:"XPlat Code Coverage"
       --settings $(Build.SourcesDirectory)/coverlet.runsettings
+      --
       --disable-parallel
     publishTestResults: true
 
