@@ -42,7 +42,7 @@ steps:
   displayName: 'Domain Tests'
   inputs:
     command: 'test'
-    projects: '**/*DomainTests.csproj'
+    projects: '**/*ApiTests.csproj'
     arguments: >
       --configuration $(buildConfiguration)
       --collect:"XPlat Code Coverage"
