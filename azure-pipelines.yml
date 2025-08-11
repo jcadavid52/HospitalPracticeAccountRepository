@@ -6,9 +6,6 @@ pr:
 pool:
   vmImage: 'ubuntu-latest'
 
-variables:
-  buildConfiguration: 'Debug'
-
 steps:
 - task: UseDotNet@2
   inputs:
