@@ -19,9 +19,9 @@ namespace HospitalPracticeAccounts.DomainTests
             return this;
         }
 
-        public CreateAccountResponseDto Build()
+        public IdentityResultDto Build()
         {
-            return new CreateAccountResponseDto()
+            return new IdentityResultDto()
             {
                 Succeeded = _success,
                 Errors = _errors

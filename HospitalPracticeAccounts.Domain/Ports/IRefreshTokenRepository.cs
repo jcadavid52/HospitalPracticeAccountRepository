@@ -2,14 +2,10 @@
 
 namespace HospitalPracticeAccounts.Domain.Ports
 {
-    public interface IRefreshTokenRepository
+    public interface IRefreshTokenRepository:IGenericRepository<RefreshToken>
     {
         Task<RefreshToken?> GetByTokenAsync(string token);
 
-        Task<IEnumerable<RefreshToken>> GetActiveByUserIdAsync(string accountUserId);
-
-        Task AddAsync(RefreshToken refreshToken);
-
-        void Update(RefreshToken refreshToken);
+        Task<List<RefreshToken>> GetActiveByUserIdAsync(string accountUserId);
     }
 }

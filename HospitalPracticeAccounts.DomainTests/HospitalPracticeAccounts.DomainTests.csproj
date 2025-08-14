@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\HospitalPracticeAccounts.Aplication\HospitalPracticeAccounts.Aplication.csproj" />
     <ProjectReference Include="..\HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj" />
   </ItemGroup>
 

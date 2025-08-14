@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36203.30 d17.14
+VisualStudioVersion = 17.14.36203.30
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Api", "HospitalPracticeAccounts.Api\HospitalPracticeAccounts.Api.csproj", "{D9B7C849-9B51-4F50-91B4-F275C6DB92FA}"
 EndProject
@@ -11,9 +11,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.In
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Domain", "HospitalPracticeAccounts.Domain\HospitalPracticeAccounts.Domain.csproj", "{77716A2C-324E-4B68-9123-1D8C7528C52D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.Api.Tests", "HospitalPracticeAccounts.Api.Tests\HospitalPracticeAccounts.Api.Tests.csproj", "{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.DomainTests", "HospitalPracticeAccounts.DomainTests\HospitalPracticeAccounts.DomainTests.csproj", "{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HospitalPracticeAccounts.ApiTests", "HospitalPracticeAccounts.ApiTests\HospitalPracticeAccounts.ApiTests.csproj", "{1C8A4466-D0BB-49DC-B1E8-76D8BA7E6B6E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,14 +37,14 @@ Global
 		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{77716A2C-324E-4B68-9123-1D8C7528C52D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6F839938-B844-4D17-B4D3-86A2C1E6D5CA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1AAB0FDD-5F34-40C0-AB14-D1AE17ED6395}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C8A4466-D0BB-49DC-B1E8-76D8BA7E6B6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C8A4466-D0BB-49DC-B1E8-76D8BA7E6B6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C8A4466-D0BB-49DC-B1E8-76D8BA7E6B6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C8A4466-D0BB-49DC-B1E8-76D8BA7E6B6E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

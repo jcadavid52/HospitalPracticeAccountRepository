@@ -2,20 +2,7 @@
 
 namespace HospitalPracticeAccounts.Domain.Exceptions
 {
-    public class PropertieLengthException:Exception
+    public class PropertieLengthException(string message) : Exception(message)
     {
-        [ExcludeFromCodeCoverage]
-        public PropertieLengthException()
-        {
-
-        }
-        public PropertieLengthException(string message) : base(message)
-        {
-        }
-
-        [ExcludeFromCodeCoverage]
-        public PropertieLengthException(string message, Exception inner) : base(message, inner)
-        {
-        }
     }
 }
