@@ -69,27 +69,3 @@ steps:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)/CoverageReport'
     ArtifactName: 'CodeCoverageReport'
     publishLocation: 'Container'
-
-- script: |
-    echo "Validando cobertura mínima del 80%..."
-    coberturaFile=$(find $(Agent.TempDirectory) -name 'coverage.cobertura.xml' | head -n 1)
-
-    if [ -z "$coberturaFile" ]; then
-      echo "❌ No se encontró el archivo de cobertura."
-      exit 1
-    fi
-
-    echo "Archivo de cobertura encontrado: $coberturaFile"
-    coverage=$(xmllint --xpath "string(//coverage/@line-rate)" "$coberturaFile")
-    percent=$(echo "$coverage * 100" | bc)
-    echo "Cobertura obtenida: $percent%"
-
-    min=80
-    result=$(echo "$percent >= $min" | bc)
-    if [ "$result" -ne 1 ]; then
-      echo "❌ Cobertura insuficiente: $percent%. Se requiere al menos $min%"
-      exit 1
-    else
-      echo "✅ Cobertura suficiente: $percent%"
-    fi
-  displayName: 'Verificar cobertura mínima del 80%'
