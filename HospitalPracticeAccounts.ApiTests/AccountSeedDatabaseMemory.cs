@@ -16,11 +16,8 @@ namespace HospitalPracticeAccounts.ApiTests
             FullName = new FullName("defaultaccounttest"),
             Document = new Document("6005254485"),
             DocumentType = DocumentType.Cedula,
-            Birthdate = new BirthDate(new DateOnly(1993, 1, 1)),
             PhoneNumber = new PhoneNumber("3125856565"),
             Email = new Email("defaultaccounttest@test.com"),
-            Address = new Address("calle test 20"),
-            Age = new Age(30),
             Password = new Password("Pasword123*"),
         };
 

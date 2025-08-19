@@ -23,13 +23,10 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
                 PhoneNumber = new PhoneNumber(request.PhoneNumber),
                 Document = new Document(request.Document),
                 DocumentType = DocumentType.From(request.DocumentType),
-                Address = new Address(request.Address),
-                Birthdate = new BirthDate(request.Birthdate),
-                Age = new Age(new BirthDate(request.Birthdate).GetAge()),
                 Password = new Password(request.Password)
             };
 
-            documentTypeValidatorService.ValidateDocumentByTypeAndAge(account.DocumentType.Value, account.Age.Value);
+            //documentTypeValidatorService.ValidateDocumentByTypeAndAge(account.DocumentType.Value);
 
             await accountService.ValidateDocumentDuplicate(account.Document.Value);
 
@@ -40,7 +37,7 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
 
             await accountService.AssignRoleAsync(account.Id.ToString(), "Usuario");
 
-            return new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value, account.PhoneNumber.Value, account.Address.Value, account.Age.Value,account.Birthdate.Value,account.DocumentType.Value);
+            return new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value, account.PhoneNumber.Value,account.DocumentType.Value);
         }
     }
 }
