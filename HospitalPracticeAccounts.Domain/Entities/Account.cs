@@ -15,13 +15,7 @@ namespace HospitalPracticeAccounts.Domain.Entities
 
         public required PhoneNumber PhoneNumber { get; init; }
 
-        public required Address Address { get; init; }
-
-        public required Age Age { get; init; }
-
         public required Password Password { get; init; }
-
-        public required BirthDate Birthdate { get; init; }
 
         public bool IsActive { get; private set; } = true;
     }

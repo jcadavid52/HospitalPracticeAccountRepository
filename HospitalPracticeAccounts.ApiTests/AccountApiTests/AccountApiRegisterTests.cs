@@ -33,7 +33,6 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             Assert.Equal(command.FullName, accountDto.FullName);
             Assert.Equal(command.Email, accountDto.Email);
             Assert.Equal(command.PhoneNumber, accountDto.PhoneNumber);
-            Assert.Equal(command.Address, accountDto.Address);
         }
 
         [Fact]

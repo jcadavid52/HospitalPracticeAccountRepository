@@ -21,10 +21,7 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             var documentType = "CC";
             var email = "email@test.com";
             var phoneNumber = "3001234567";
-            var address = "Dirección válida";
-            var age = 30;
             var password = "Colombia123*";
-            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-age));
 
             var account = _accountDataBuilder
                             .WithFullName(fullName)
@@ -32,8 +29,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                             .WithDocumentType(documentType)
                             .WithEmail(email)
                             .WithPhoneNumber(phoneNumber)
-                            .WithAddress(address)
-                            .WithBirthDate(birthDate)
                             .WithPassword(password)
                             .Build();
 
@@ -43,9 +38,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             Assert.Equal(account.Document.Value,document);
             Assert.Equal(account.Email.Value,email);
             Assert.Equal(account.PhoneNumber.Value,phoneNumber);
-            Assert.Equal(account.Address.Value,address);
-            Assert.Equal(account.Age.Value,age);
-            Assert.Equal(account.Birthdate.Value,birthDate);
             Assert.Equal(account.Password.Value,password);
             Assert.Equal(account.DocumentType.Value,documentType);
         }
@@ -55,7 +47,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Document")]
         [InlineData("Email")]
         [InlineData("PhoneNumber")]
-        [InlineData("Address")]
         [InlineData("Password")]
         public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
@@ -73,9 +64,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "PhoneNumber":
                     _accountDataBuilder.WithPhoneNumber("");
-                    break;
-                case "Address":
-                    _accountDataBuilder.WithAddress("");
                     break;
                 case "Password":
                     _accountDataBuilder.WithPassword("");
@@ -100,7 +88,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Document", (int)AccountPropertiesConfig.DocumentMinLength, (int)AccountPropertiesConfig.DocumentMaxLength)]
         [InlineData("Email", (int)AccountPropertiesConfig.EmailMinLength, (int)AccountPropertiesConfig.EmailMaxLength)]
         [InlineData("PhoneNumber", (int)AccountPropertiesConfig.PhoneNumberMinLength, (int)AccountPropertiesConfig.PhoneNumberMaxLength)]
-        [InlineData("Address", (int)AccountPropertiesConfig.AddressMinLength, (int)AccountPropertiesConfig.AddressMaxLength)]
         [InlineData("Password", (int)AccountPropertiesConfig.PasswordMinLength, (int)AccountPropertiesConfig.PasswordMaxLength)]
         public void CreateAccount_WithMinAndMaxLengthProperty_ReturnsCharacterLengthValidationMessage(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
         {
@@ -125,10 +112,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                 case "PhoneNumber":
                     accountMinLengthBuild.WithPhoneNumber("123456");
                     accountMaxLengthBuild.WithPhoneNumber("12345678910");
-                    break;
-                case "Address":
-                    accountMinLengthBuild.WithAddress("add");
-                    accountMaxLengthBuild.WithAddress("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras lacus urna, consequat ut mauris at.");
                     break;
                 case "Password":
                     accountMinLengthBuild.WithPassword("Pass12*");
@@ -182,41 +165,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             {
                 _accountDataBuilder.Build();
             });
-
-            //Assert
-            Assert.Equal(expectedMessage, exception.Message);
-        }
-
-        [Fact]
-        public void CreateAccount_WithAgeOutsideMinimal_ReturnsValidAgeRangeMessage()
-        {
-            //Arrange & Act
-            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow);
-
-            var exception = Assert.Throws<PropertieLengthException>(() =>
-            {
-                _accountDataBuilder.WithBirthDate(birthDate).Build();
-            });
-
-            var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
-
-            //Assert
-            Assert.Equal(expectedMessage, exception.Message);
-        }
-
-        [Fact]
-        public void CreateAccount_WithAgeOutsideMaximumReturnsValidAgeRangeMessage()
-        {
-            //Arrange
-            var birthDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-(int)AccountPropertiesConfig.AgeMaximum - 1));
-
-            //Act
-            var exception = Assert.Throws<PropertieLengthException>(() =>
-            {
-                _accountDataBuilder.WithBirthDate(birthDate).Build();
-            });
-
-            var expectedMessage = $"La propiedad 'Age' debe tener entre {(int)AccountPropertiesConfig.AgeMinimum} y {(int)AccountPropertiesConfig.AgeMaximum}";
 
             //Assert
             Assert.Equal(expectedMessage, exception.Message);
