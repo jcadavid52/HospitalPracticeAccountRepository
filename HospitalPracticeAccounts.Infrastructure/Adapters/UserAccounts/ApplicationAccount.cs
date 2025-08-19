@@ -10,7 +10,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 
         public string Document { get; private set; } = default!;
 
-        public string _DocumentType { get; private set; } = default!;
+        public string DocumentType { get; private set; } = default!;
 
         public static ApplicationAccount FromDomainToAccountIdentity(Account account)
         {
@@ -19,7 +19,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
                 FullName = account.FullName.Value,
                 Document = account.Document.Value,
                 Email = account.Email.Value,
-                _DocumentType = account.DocumentType.Value,
+                DocumentType = account.DocumentType.Value,
                 PhoneNumber = account.PhoneNumber.Value,
                 UserName = account.Email.Value
             };
@@ -31,7 +31,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
                 Id = Guid.Parse(accountIdentity.Id),
                 FullName = new FullName(accountIdentity.FullName),
                 Document = new Document(accountIdentity.Document),
-                DocumentType = DocumentType.From(accountIdentity._DocumentType),
+                DocumentType = HospitalPracticeAccounts.Domain.ValueObjects.Account.DocumentType.From(accountIdentity.DocumentType),
                 Email = new Email(accountIdentity.Email!),
                 PhoneNumber = new PhoneNumber(accountIdentity.PhoneNumber!),
                 Password = new Password(password ?? accountIdentity.PasswordHash!),
