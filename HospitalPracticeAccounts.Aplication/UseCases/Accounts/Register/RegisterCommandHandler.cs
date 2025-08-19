@@ -3,13 +3,12 @@ using HospitalPracticeAccounts.Domain.Dtos;
 using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
-using HospitalPracticeAccounts.Domain.Services;
 using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 using MediatR;
 
 namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
 {
-    public class RegisterCommandHandler(AccountService accountService, DocumentService documentTypeValidatorService, IAccountRepository accountRepository) : IRequestHandler<RegisterCommand, AccountDto>
+    public class RegisterCommandHandler(AccountService accountService, IAccountRepository accountRepository) : IRequestHandler<RegisterCommand, AccountDto>
     {
         public async Task<AccountDto> Handle(RegisterCommand request, CancellationToken cancellationToken)
         {
@@ -25,8 +24,6 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
                 DocumentType = DocumentType.From(request.DocumentType),
                 Password = new Password(request.Password)
             };
-
-            //documentTypeValidatorService.ValidateDocumentByTypeAndAge(account.DocumentType.Value);
 
             await accountService.ValidateDocumentDuplicate(account.Document.Value);
 
