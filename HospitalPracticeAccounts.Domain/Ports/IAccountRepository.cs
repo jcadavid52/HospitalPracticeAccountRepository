@@ -9,8 +9,6 @@ namespace HospitalPracticeAccounts.Domain.Ports
 
         Task<Account?> GetByUsernameAsync(string userName);
 
-        Task<string?> GetDocumentAsync(string document);
-
         Task<bool> RoleExistsAsync(string roleName);
 
         IEnumerable<string> GetRolesByUserAsync(string accountId);

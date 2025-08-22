@@ -14,8 +14,6 @@ namespace HospitalPracticeAccounts.ApiTests
         {
             Id = Guid.NewGuid(),
             FullName = new FullName("defaultaccounttest"),
-            Document = new Document("6005254485"),
-            DocumentType = DocumentType.Cedula,
             Email = new Email("defaultaccounttest@test.com"),
             Password = new Password("Pasword123*"),
         };

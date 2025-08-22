@@ -7,6 +7,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using HospitalPracticeAccounts.Domain.Common;
 
 namespace HospitalPracticeAccounts.Api.Controllers
 {
@@ -49,13 +50,29 @@ namespace HospitalPracticeAccounts.Api.Controllers
         }
 
         //Registro y verificación
-        [HttpPost("register")]
+        [HttpPost("register-user")]
         [ProducesResponseType(typeof(AccountDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Register([FromBody] RegisterCommand command)
+        public async Task<IActionResult> RegisterUser([FromBody] RegisterCommand command)
         {
-            var accountDto = await mediator.Send(command);
+            var commandWithRole = command with { Role = AccountRoles.Patient };
+            var accountDto = await mediator.Send(commandWithRole);
+
+            var locationUrl = $"/api/users/{accountDto.Id}";
+
+            return Created(locationUrl, accountDto);
+        }
+
+        [Authorize]
+        [HttpPost("register-doctor")]
+        [ProducesResponseType(typeof(AccountDto), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> RegisterDoctor([FromBody] RegisterCommand command)
+        {
+            var commandWithRole = command with { Role = AccountRoles.Doctor };
+            var accountDto = await mediator.Send(commandWithRole);
 
             var locationUrl = $"/api/users/{accountDto.Id}";
 

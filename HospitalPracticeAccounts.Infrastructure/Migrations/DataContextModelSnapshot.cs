@@ -266,15 +266,7 @@ namespace HospitalPracticeAccounts.Infrastructure.Migrations
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
 
-                    b.Property<string>("Document")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("_DocumentType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

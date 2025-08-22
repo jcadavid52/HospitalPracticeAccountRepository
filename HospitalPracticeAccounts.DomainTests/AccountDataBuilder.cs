@@ -46,8 +46,6 @@ namespace HospitalPracticeAccounts.DomainTests
             {
                 Id = Guid.NewGuid(),
                 FullName = new FullName(_fullName),
-                Document = new Document(_document),
-                DocumentType = DocumentType.From(_documentType),
                 Email = new Email(_email),
                 Password = new Password(_password),
             };

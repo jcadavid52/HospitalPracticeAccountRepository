@@ -13,7 +13,7 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Login
             var account = await accountRepository.LoginAsync(request.User,request.Password) ?? throw new NoAuthorizeException("Clave o usuario inválido");
             var roles = accountRepository.GetRolesByUserAsync(account.Id.ToString());
             var token = jwtProvider.GenerateToken(account,roles);
-            var accountDto = new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value, account.DocumentType.Value);
+            var accountDto = new AccountDto(account.Id, account.FullName.Value, account.Email.Value);
 
             var refreshToken = await refreshTokenService.GenerateAsync(account.Id.ToString());
 

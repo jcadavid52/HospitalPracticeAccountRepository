@@ -31,16 +31,6 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
             return account;
         }
 
-        public async Task<string?> GetDocumentAsync(string document)
-        {
-            var documentResult = await userManager.Users
-                                       .Where(userAccount => userAccount.Document == document)
-                                       .Select(userAccount => userAccount.Document)
-                                       .FirstOrDefaultAsync();
-
-            return documentResult ?? null;
-        }
-
         public IEnumerable<string> GetRolesByUserAsync(string accountId)
         {
             var accountIdentity = userManager.FindByIdAsync(accountId).Result;

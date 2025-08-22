@@ -1,4 +1,5 @@
 ﻿using HospitalPracticeAccounts.Aplication.Services;
+using HospitalPracticeAccounts.Domain.Common;
 using HospitalPracticeAccounts.Domain.Dtos;
 using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.Exceptions;
@@ -19,21 +20,25 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
             {
                 FullName = new FullName(request.FullName),
                 Email = new Email(request.Email),
-                Document = new Document(request.Document),
-                DocumentType = DocumentType.From(request.DocumentType),
                 Password = new Password(request.Password)
             };
 
-            await accountService.ValidateDocumentDuplicate(account.Document.Value);
+            if(request.Role == AccountRoles.Patient)
+            {
+                var document = new Document(request.Document);
+                var documentType = DocumentType.From(request.DocumentType);
 
-            var createResponse = await accountRepository.CreateAsync(account);
+                //hacer implenetacion cuando exista el micro de pacientes
+            }
 
-            if (!createResponse.Succeeded)
-                throw new AccountRegisterException("No se pudo hacer el registro", createResponse.Errors);
+            var createAccount = await accountRepository.CreateAsync(account);
 
-            await accountService.AssignRoleAsync(account.Id.ToString(), "Usuario");
+            if (!createAccount.Succeeded)
+                throw new AccountRegisterException("No se pudo hacer el registro", createAccount.Errors);
 
-            return new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value,account.DocumentType.Value);
+            await accountService.AssignRoleAsync(account.Id.ToString(), request.Role);
+
+            return new AccountDto(account.Id, account.FullName.Value, account.Email.Value);
         }
     }
 }

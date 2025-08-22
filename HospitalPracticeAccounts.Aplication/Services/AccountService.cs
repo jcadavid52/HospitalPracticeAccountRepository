@@ -6,14 +6,6 @@ namespace HospitalPracticeAccounts.Aplication.Services
     [ApplicationService]
     public class AccountService(IAccountRepository accountRepository)
     {
-        public async Task ValidateDocumentDuplicate(string document)
-        {
-            var documentResult = await accountRepository.GetDocumentAsync(document);
-
-            if (documentResult != null)
-                throw new ExistenceDocumentException($"el documento '{document}' ya se encuentra registrado");
-        }
-
         public async Task AssignRoleAsync(string accountId, string roleName)
         {
             var roleExists = await accountRepository.RoleExistsAsync(roleName);

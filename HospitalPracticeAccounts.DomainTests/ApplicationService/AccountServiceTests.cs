@@ -18,30 +18,6 @@ namespace HospitalPracticeAccounts.DomainTests.ApplicationService
         }
 
         [Fact]
-        public async Task ValidateDocumentDuplicate_ShouldThrowExistenceDocumentException_WhenDocumentExists()
-        {
-            //Arrange
-            var document = "1545454";
-
-            // Act
-            _accountRepositoryMock.GetDocumentAsync(document).Returns(document);
-
-            // Assert
-            await Assert.ThrowsAsync<ExistenceDocumentException>(() => _accountService.ValidateDocumentDuplicate(document));
-        }
-
-        [Fact]
-        public async Task ValidateDocumentDuplicate_ShouldNotThrow_WhenDocumentDoesNotExist()
-        {
-            // Arrange
-            var document = "1545454";
-            // Act
-            _accountRepositoryMock.GetDocumentAsync(document).Returns((string)null!);
-            // Assert
-            await _accountService.ValidateDocumentDuplicate(document);
-        }
-
-        [Fact]
         public async Task AssignRoleAsync_ShouldCreateAndAssignRole_WhenRoleDoesNotExist()
         {
             // Arrange
