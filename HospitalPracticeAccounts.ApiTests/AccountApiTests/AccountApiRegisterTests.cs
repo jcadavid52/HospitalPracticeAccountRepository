@@ -32,7 +32,6 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             Assert.IsType<AccountDto>(accountDto);
             Assert.Equal(command.FullName, accountDto.FullName);
             Assert.Equal(command.Email, accountDto.Email);
-            Assert.Equal(command.PhoneNumber, accountDto.PhoneNumber);
         }
 
         [Fact]

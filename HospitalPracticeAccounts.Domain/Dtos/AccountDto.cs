@@ -1,4 +1,4 @@
 ﻿namespace HospitalPracticeAccounts.Domain.Dtos
 {
-    public record AccountDto(Guid Id,string FullName,string Document,string Email, string PhoneNumber,string DocumentType);
+    public record AccountDto(Guid Id,string FullName,string Document,string Email,string DocumentType);
 }

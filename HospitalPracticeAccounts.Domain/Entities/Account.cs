@@ -13,8 +13,6 @@ namespace HospitalPracticeAccounts.Domain.Entities
 
         public required Email Email { get; init; }
 
-        public required PhoneNumber PhoneNumber { get; init; }
-
         public required Password Password { get; init; }
 
         public bool IsActive { get; private set; } = true;

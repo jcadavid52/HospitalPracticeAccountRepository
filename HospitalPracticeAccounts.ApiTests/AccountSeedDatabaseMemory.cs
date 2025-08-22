@@ -16,7 +16,6 @@ namespace HospitalPracticeAccounts.ApiTests
             FullName = new FullName("defaultaccounttest"),
             Document = new Document("6005254485"),
             DocumentType = DocumentType.Cedula,
-            PhoneNumber = new PhoneNumber("3125856565"),
             Email = new Email("defaultaccounttest@test.com"),
             Password = new Password("Pasword123*"),
         };

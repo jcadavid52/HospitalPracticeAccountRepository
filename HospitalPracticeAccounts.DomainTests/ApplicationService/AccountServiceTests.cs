@@ -2,7 +2,6 @@
 using HospitalPracticeAccounts.Domain.Dtos;
 using HospitalPracticeAccounts.Domain.Exceptions;
 using HospitalPracticeAccounts.Domain.Ports;
-using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 using NSubstitute;
 
 namespace HospitalPracticeAccounts.DomainTests.ApplicationService

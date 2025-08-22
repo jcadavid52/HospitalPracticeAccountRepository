@@ -13,10 +13,6 @@ namespace HospitalPracticeAccounts.ApiTests
         private string _document = "144852554";
         private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
-        private DateOnly _birthDate = new DateOnly(1993, 1, 1);
-        private string _phoneNumber = "3129980909";
-        private string _address = "calle 20 valida";
-        private int _age = 30;
         private string _password = "Colombia2025*";
         private string _confirmPassword = "Colombia2025*";
 
@@ -35,12 +31,6 @@ namespace HospitalPracticeAccounts.ApiTests
         public AccountDataBuilder WithDocument(string document)
         {
             _document = document;
-            return this;
-        }
-
-        public AccountDataBuilder WithPhoneNumber(string phoneNumber)
-        {
-            _phoneNumber = phoneNumber;
             return this;
         }
 
@@ -64,7 +54,7 @@ namespace HospitalPracticeAccounts.ApiTests
 
         public RegisterCommand RegisterCommandBuild()
         {
-            return new RegisterCommand(_fullName,_email,_phoneNumber,_document,_documentType,_password,_confirmPassword);
+            return new RegisterCommand(_fullName,_email,_document,_documentType,_password,_confirmPassword);
         }
 
         public LoginCommand LoginCommandBuild()
@@ -86,7 +76,6 @@ namespace HospitalPracticeAccounts.ApiTests
                 Document = new Document(_document),
                 DocumentType = DocumentType.From(_documentType),
                 Email = new Email(_email),
-                PhoneNumber = new PhoneNumber(_phoneNumber),
                 Password = new Password(_password),
             };
         }

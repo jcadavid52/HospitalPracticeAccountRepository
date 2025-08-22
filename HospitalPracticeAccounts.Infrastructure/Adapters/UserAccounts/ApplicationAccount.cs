@@ -1,6 +1,7 @@
 ﻿using HospitalPracticeAccounts.Domain.Entities;
 using HospitalPracticeAccounts.Domain.ValueObjects.Account;
 using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 {
@@ -12,6 +13,12 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
 
         public string DocumentType { get; private set; } = default!;
 
+        [NotMapped]
+        public override string? PhoneNumber { get; set; }
+
+        [NotMapped]
+        public override bool PhoneNumberConfirmed { get; set; }
+
         public static ApplicationAccount FromDomainToAccountIdentity(Account account)
         {
             return new ApplicationAccount
@@ -20,7 +27,6 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
                 Document = account.Document.Value,
                 Email = account.Email.Value,
                 DocumentType = account.DocumentType.Value,
-                PhoneNumber = account.PhoneNumber.Value,
                 UserName = account.Email.Value
             };
         }
@@ -33,7 +39,6 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters.UserAccounts
                 Document = new Document(accountIdentity.Document),
                 DocumentType = HospitalPracticeAccounts.Domain.ValueObjects.Account.DocumentType.From(accountIdentity.DocumentType),
                 Email = new Email(accountIdentity.Email!),
-                PhoneNumber = new PhoneNumber(accountIdentity.PhoneNumber!),
                 Password = new Password(password ?? accountIdentity.PasswordHash!),
             };
         }

@@ -20,7 +20,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             var document = "14589633";
             var documentType = "CC";
             var email = "email@test.com";
-            var phoneNumber = "3001234567";
             var password = "Colombia123*";
 
             var account = _accountDataBuilder
@@ -28,7 +27,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                             .WithDocument(document)
                             .WithDocumentType(documentType)
                             .WithEmail(email)
-                            .WithPhoneNumber(phoneNumber)
                             .WithPassword(password)
                             .Build();
 
@@ -37,7 +35,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
             Assert.Equal(account.FullName.Value,fullName);
             Assert.Equal(account.Document.Value,document);
             Assert.Equal(account.Email.Value,email);
-            Assert.Equal(account.PhoneNumber.Value,phoneNumber);
             Assert.Equal(account.Password.Value,password);
             Assert.Equal(account.DocumentType.Value,documentType);
         }
@@ -46,7 +43,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("FullName")]
         [InlineData("Document")]
         [InlineData("Email")]
-        [InlineData("PhoneNumber")]
         [InlineData("Password")]
         public void CreateAccount_WithEmptyProperty_ReturnsRequiredPropertyMessage(string invalidPropertie)
         {
@@ -61,9 +57,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "Email":
                     _accountDataBuilder.WithEmail("");
-                    break;
-                case "PhoneNumber":
-                    _accountDataBuilder.WithPhoneNumber("");
                     break;
                 case "Password":
                     _accountDataBuilder.WithPassword("");
@@ -87,7 +80,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("FullName", (int)AccountPropertiesConfig.FullNameMinLength, (int)AccountPropertiesConfig.FullNameMaxLength)]
         [InlineData("Document", (int)AccountPropertiesConfig.DocumentMinLength, (int)AccountPropertiesConfig.DocumentMaxLength)]
         [InlineData("Email", (int)AccountPropertiesConfig.EmailMinLength, (int)AccountPropertiesConfig.EmailMaxLength)]
-        [InlineData("PhoneNumber", (int)AccountPropertiesConfig.PhoneNumberMinLength, (int)AccountPropertiesConfig.PhoneNumberMaxLength)]
         [InlineData("Password", (int)AccountPropertiesConfig.PasswordMinLength, (int)AccountPropertiesConfig.PasswordMaxLength)]
         public void CreateAccount_WithMinAndMaxLengthProperty_ReturnsCharacterLengthValidationMessage(string invalidPropertie, int MinimumLengthPropertie, int MaximumLengthPropertie)
         {
@@ -108,10 +100,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                 case "Email":
                     accountMinLengthBuild.WithEmail("emai");
                     accountMaxLengthBuild.WithEmail("Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
-                    break;
-                case "PhoneNumber":
-                    accountMinLengthBuild.WithPhoneNumber("123456");
-                    accountMaxLengthBuild.WithPhoneNumber("12345678910");
                     break;
                 case "Password":
                     accountMinLengthBuild.WithPassword("Pass12*");
@@ -140,7 +128,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
         [InlineData("Password", "contraseña inválida")]
         [InlineData("Document", "documento inválido")]
         [InlineData("Email", "correo inválido")]
-        [InlineData("PhoneNumber", "teléfono inválido")]
         public void CreateAccount_WithInvalidProperty_ReturnsInvalidPropertyMessage(string invalidPropertie, string expectedMessage)
         {
             //Arrange
@@ -151,9 +138,6 @@ namespace HospitalPracticeAccounts.DomainTests.Entity
                     break;
                 case "Document":
                     _accountDataBuilder.WithDocument("1256587h");
-                    break;
-                case "PhoneNumber":
-                    _accountDataBuilder.WithPhoneNumber("3127u189x");
                     break;
                 case "Password":
                     _accountDataBuilder.WithPassword("Colombia");

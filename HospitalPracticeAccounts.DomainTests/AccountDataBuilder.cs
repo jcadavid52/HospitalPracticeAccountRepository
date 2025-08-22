@@ -9,7 +9,6 @@ namespace HospitalPracticeAccounts.DomainTests
         private string _document = "14565869";
         private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
-        private string _phoneNumber = "3129980909";
         private string _password = "Colombia2025*";
 
         public AccountDataBuilder WithFullName(string fullName)
@@ -26,12 +25,6 @@ namespace HospitalPracticeAccounts.DomainTests
         public AccountDataBuilder WithDocumentType(string documentType)
         {
             _documentType = documentType;
-            return this;
-        }
-
-        public AccountDataBuilder WithPhoneNumber(string phoneNumber)
-        {
-            _phoneNumber = phoneNumber;
             return this;
         }
 
@@ -56,7 +49,6 @@ namespace HospitalPracticeAccounts.DomainTests
                 Document = new Document(_document),
                 DocumentType = DocumentType.From(_documentType),
                 Email = new Email(_email),
-                PhoneNumber = new PhoneNumber(_phoneNumber),
                 Password = new Password(_password),
             };
         }

@@ -19,7 +19,6 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
             {
                 FullName = new FullName(request.FullName),
                 Email = new Email(request.Email),
-                PhoneNumber = new PhoneNumber(request.PhoneNumber),
                 Document = new Document(request.Document),
                 DocumentType = DocumentType.From(request.DocumentType),
                 Password = new Password(request.Password)
@@ -34,7 +33,7 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
 
             await accountService.AssignRoleAsync(account.Id.ToString(), "Usuario");
 
-            return new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value, account.PhoneNumber.Value,account.DocumentType.Value);
+            return new AccountDto(account.Id, account.FullName.Value, account.Document.Value, account.Email.Value,account.DocumentType.Value);
         }
     }
 }
