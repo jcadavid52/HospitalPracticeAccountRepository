@@ -77,7 +77,6 @@ builder.Services.AddAuthentication(auth =>
         ValidateAudience = false,
         ClockSkew = TimeSpan.Zero,
         ValidateLifetime = true
-
     };
 });
 

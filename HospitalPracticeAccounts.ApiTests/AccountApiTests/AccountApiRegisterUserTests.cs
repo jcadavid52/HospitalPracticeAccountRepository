@@ -5,11 +5,11 @@ using System.Text.Json;
 
 namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
 {
-    public class AccountApiRegisterTests : IClassFixture<ApiApp<Program>>
+    public class AccountApiRegisterUserTests : IClassFixture<ApiApp<Program>>
     {
         private readonly HttpClient _client;
         private readonly AccountDataBuilder _accountDataBuilder;
-        public AccountApiRegisterTests(ApiApp<Program> apiApp)
+        public AccountApiRegisterUserTests(ApiApp<Program> apiApp)
         {
             _client = apiApp.CreateClient();
             _accountDataBuilder = new AccountDataBuilder();
@@ -19,12 +19,14 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
         public async Task RegisterAccountInDatabase_WithValidData_ReturnsRegisteredAccountDtoWithStatus201()
         {
             //Arrange
+            var emailTest = "correousertest1@testing.com";
             var command = _accountDataBuilder
-                           .WithDocument("888885525")
+                           .WithDocument("997544")
+                           .WithEmail(emailTest)
                            .RegisterCommandBuild();
 
             //Act
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);
             var accountDto = await response.Content.ReadFromJsonAsync<AccountDto>();
 
             //Assert
@@ -39,7 +41,7 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
         {
             //Arrange
             var emailTest = "correotest@testing.com";
-            var documentTest = "103764677";
+            var documentTest = "5454326";
             var command = _accountDataBuilder
                           .WithEmail(emailTest)
                           .WithDocument(documentTest)
@@ -48,13 +50,13 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
 
             //Act
-            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+            await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);
 
             command = _accountDataBuilder
                         .WithDocument("78789632")
                         .RegisterCommandBuild();
 
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
             var errors = json.RootElement.GetProperty("errors");
@@ -78,7 +80,7 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
                            .RegisterCommandBuild();
 
             //Act
-            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register", command);
+            var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);
 
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var messageResponse = json.RootElement.GetProperty("message").GetString();
