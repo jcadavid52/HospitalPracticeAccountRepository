@@ -28,8 +28,8 @@ namespace HospitalPracticeAccounts.Infrastructure.Adapters
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
-                //issuer: "tuDominio.com",
-                //audience: "tuDominio.com",
+                issuer: "tuDominio.com",
+                audience: "tuDominio.com",
                 claims: claims,
                 expires: DateTime.Now.AddHours(1),
                 signingCredentials: creds
