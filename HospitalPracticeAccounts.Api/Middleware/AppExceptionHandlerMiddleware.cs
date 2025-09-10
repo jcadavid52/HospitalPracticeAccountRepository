@@ -11,7 +11,6 @@ namespace HospitalPracticeAccounts.Api.Middleware
         private static readonly Dictionary<Type, HttpStatusCode> StatusCodes = new()
         {
             { typeof(AccountRegisterException), HttpStatusCode.Conflict },
-            { typeof(ExistenceDocumentException), HttpStatusCode.Conflict },
             { typeof(ConfirmPasswordException), HttpStatusCode.BadRequest },
             { typeof(PropertieLengthException), HttpStatusCode.BadRequest },
             { typeof(PropertieRequiredException), HttpStatusCode.BadRequest },
@@ -20,8 +19,6 @@ namespace HospitalPracticeAccounts.Api.Middleware
             { typeof(NotFoundException), HttpStatusCode.NotFound },
             { typeof(RoleException), HttpStatusCode.InternalServerError },
             { typeof(ConcurrencyException), HttpStatusCode.InternalServerError },
-            { typeof(AgeByDocumentTypeException), HttpStatusCode.BadRequest },
-            { typeof(DocumentTypeException), HttpStatusCode.BadRequest },
         };
 
         public AppExceptionHandlerMiddleware(RequestDelegate next, ILogger<AppExceptionHandlerMiddleware> logger)

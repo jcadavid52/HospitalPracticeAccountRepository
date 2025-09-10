@@ -23,7 +23,7 @@ namespace HospitalPracticeAccounts.ApiTests
             _accountDataBuilder = new AccountDataBuilder();
         }
 
-        public async Task SeedAccountDatabase(string email,string document)
+        public async Task SeedAccountDatabase(string email)
         {
             var serviceCollection = GetServiceCollection();
             using var scope = serviceCollection.CreateScope();
@@ -32,7 +32,6 @@ namespace HospitalPracticeAccounts.ApiTests
 
             var account = _accountDataBuilder
                             .WithEmail(email)
-                            .WithDocument(document)
                             .Build();
 
             await accountRepository.CreateAsync(account);

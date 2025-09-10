@@ -25,9 +25,8 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             var account = _accountDataBuilder.Build();
             var userName = "correotest1@testing.com";
             var password = account.Password.Value;
-            var document = "45869653125";
 
-            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName,document);
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName);
 
             var commandLogin = _accountDataBuilder
                                 .WithEmail(userName)
@@ -80,7 +79,7 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             var password = "Colombia2025";
             var messageExpected = "Clave o usuario inválido";
 
-            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName, "859774111");
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(userName);
 
             var commandLogin = _accountDataBuilder
                                .WithPassword(password)

@@ -7,10 +7,6 @@ namespace HospitalPracticeAccounts.Domain.Entities
     {
         public required FullName FullName { get; init; }
 
-        //public required DocumentType DocumentType { get; init; }
-
-        //public required Document Document { get; init; }
-
         public required Email Email { get; init; }
 
         public required Password Password { get; init; }

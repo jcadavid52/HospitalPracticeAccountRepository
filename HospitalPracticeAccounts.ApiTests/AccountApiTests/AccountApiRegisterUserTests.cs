@@ -21,7 +21,6 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             //Arrange
             var emailTest = "correousertest1@testing.com";
             var command = _accountDataBuilder
-                           .WithDocument("997544")
                            .WithEmail(emailTest)
                            .RegisterCommandBuild();
 
@@ -41,10 +40,8 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
         {
             //Arrange
             var emailTest = "correotest@testing.com";
-            var documentTest = "5454326";
             var command = _accountDataBuilder
                           .WithEmail(emailTest)
-                          .WithDocument(documentTest)
                           .RegisterCommandBuild();
             var messageResponseExpected = "No se pudo hacer el registro";
             var errorDescriptionExpected = $"Username '{emailTest}' is already taken.";
@@ -53,7 +50,6 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);
 
             command = _accountDataBuilder
-                        .WithDocument("78789632")
                         .RegisterCommandBuild();
 
             var response = await _client.PostAsJsonAsync($"{ApiApp<Program>.AccountApiPath}/register-user", command);

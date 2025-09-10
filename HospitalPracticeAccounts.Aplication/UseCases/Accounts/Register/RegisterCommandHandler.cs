@@ -25,8 +25,6 @@ namespace HospitalPracticeAccounts.Aplication.UseCases.Accounts.Register
 
             if(request.Role == AccountRoles.Patient)
             {
-                var document = new Document(request.Document);
-                var documentType = DocumentType.From(request.DocumentType);
 
                 //hacer implenetacion cuando exista el micro de pacientes
             }

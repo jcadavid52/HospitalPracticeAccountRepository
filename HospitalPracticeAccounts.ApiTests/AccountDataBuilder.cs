@@ -10,8 +10,6 @@ namespace HospitalPracticeAccounts.ApiTests
     {
         private Guid _id = Guid.NewGuid();
         private string _fullName = "Name Test";
-        private string _document = "144852554";
-        private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
         private string _password = "Colombia2025*";
         private string _confirmPassword = "Colombia2025*";
@@ -25,12 +23,6 @@ namespace HospitalPracticeAccounts.ApiTests
         public AccountDataBuilder WithFullName(string fullName)
         {
             _fullName = fullName;
-            return this;
-        }
-
-        public AccountDataBuilder WithDocument(string document)
-        {
-            _document = document;
             return this;
         }
 
@@ -54,7 +46,7 @@ namespace HospitalPracticeAccounts.ApiTests
 
         public RegisterCommand RegisterCommandBuild()
         {
-            return new RegisterCommand(_fullName,_email,_document,_documentType,_password,_confirmPassword);
+            return new RegisterCommand(_fullName,_email,_password,_confirmPassword);
         }
 
         public LoginCommand LoginCommandBuild()

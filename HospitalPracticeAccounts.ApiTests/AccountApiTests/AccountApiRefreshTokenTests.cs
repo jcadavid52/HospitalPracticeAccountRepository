@@ -26,7 +26,7 @@ namespace HospitalPracticeAccounts.ApiTests.AccountApiTests
             //Arrange
             var account = _accountDataBuilder.Build();
             var emailTest = "correotestrefreshtoken1@testing.com";
-            await _accountSeedDatabaseMemory.SeedAccountDatabase(emailTest,"11145586");
+            await _accountSeedDatabaseMemory.SeedAccountDatabase(emailTest);
 
             var accountLoginCommand = _accountDataBuilder
                 .WithEmail(emailTest)

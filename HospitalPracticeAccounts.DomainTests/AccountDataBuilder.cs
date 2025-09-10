@@ -6,25 +6,12 @@ namespace HospitalPracticeAccounts.DomainTests
     public class AccountDataBuilder
     {
         private string _fullName = "Name Test";
-        private string _document = "14565869";
-        private string _documentType = DocumentType.Cedula.Value;
         private string _email = "emailtest@test.com";
         private string _password = "Colombia2025*";
 
         public AccountDataBuilder WithFullName(string fullName)
         {
             _fullName = fullName;
-            return this;
-        }
-        public AccountDataBuilder WithDocument(string document)
-        {
-            _document = document;
-            return this;
-        }
-
-        public AccountDataBuilder WithDocumentType(string documentType)
-        {
-            _documentType = documentType;
             return this;
         }
 
